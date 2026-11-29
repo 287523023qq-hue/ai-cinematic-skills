@@ -1,7 +1,7 @@
 # 🎬 AI Game & Visual Asset Studio Suite (`SKILL.md`)
 
 [![Agensi Verified Creator](https://img.shields.io/badge/Agensi-Verified%20Creator%20%E2%9C%94-2563eb?style=for-the-badge)](https://www.agensi.io/r/CREATOR980D20B?to=/creators/creator-980&utm_source=github_repo)
-[![Official 4-in-1 Bundle](https://img.shields.io/badge/4--in--1%20Bundle-%249.99%20(Save%2041%25)-10b981?style=for-the-badge)](https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_repo)
+[![Official 4-in-1 Bundle](https://img.shields.io/badge/4--in--1%20Bundle-%249.99%20(Save%2033%25)-10b981?style=for-the-badge)](https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_repo)
 [![Upstream Merged](https://img.shields.io/badge/claude--skills-v2.14.15%20Merged-6366f1?style=for-the-badge)](https://github.com/alirezarezvani/claude-skills/releases/tag/v2.14.15)
 [![Live Showcase](https://img.shields.io/badge/Showcase-Live%20Demo-8b5cf6?style=for-the-badge)](https://287523023qq-hue.github.io/ai-cinematic-skills/)
 
@@ -21,19 +21,19 @@
 
 ---
 
-## 🎁 Official 4-in-1 Flagship Bundle — `$9.99` (Save 41%)
+## 🎁 Official 4-in-1 Flagship Bundle — `$9.99` (Save 33%)
 
 > **[Unlock `AI Game & Visual Asset Studio Suite` on Agensi →](https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_repo)**  
-> Includes all **4 verified production skills** below (`$16.97` individual value → **`$9.99` lifetime bundle**, save `$6.98`).  
+> Includes all **4 verified production skills** below (`$14.98` standalone value → **`$9.99` lifetime bundle**, save `$4.99`).  
 > *New to Agensi? Signing up via the link above includes **$0.99 free platform credit**.*
 
 ---
 
 ## ⚡ The 4-Skill Production Suite
 
-### 1. 👤 Character Creation Studio — 🔥 **`$5.00` (7-Day Deal, -28% off `$6.99`)**
+### 1. 👤 Character Creation Studio — **`$5.00`**
 **100% consistent character turnarounds without retraining LoRAs every cut.**
-- **Get Deal on Agensi**: [Character Creation Studio (`$5.00`)](https://www.agensi.io/r/CREATOR980D20B?to=/skills/character-creation-studio&utm_source=github_repo)
+- **Live on Agensi**: [Character Creation Studio (`$5.00`)](https://www.agensi.io/r/CREATOR980D20B?to=/skills/character-creation-studio&utm_source=github_repo)
 - **Core Capabilities**: 8-angle orthographic turnaround sheets, dynamic facial expression matrix, HEX color & silhouette lock anchors.
 
 ### 2. 🎮 Game Universe Studio — **`$1.00` (Starter Entry)**

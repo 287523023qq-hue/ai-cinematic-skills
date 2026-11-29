@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 博主 / 课程讲师白标合作与分销工作台实时预览 | Guopeng Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen">
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-zinc-800 mb-8">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2">FOR AI EDUCATORS · COMMUNITY OWNERS · B2B</span>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">AI 视频博主专属工具台 · 10 秒白标冠名预览</h1>
+        <p class="text-sm text-zinc-400 mt-1">你有流量和学员，我们提供现成离线工作台与浏览器插件，支持 <strong class="text-emerald-300">60% 高佣分销</strong> 或 <strong class="text-blue-300">¥999 / $149 源码买断冠名</strong>。</p>
+      </div>
+      <a href="./index.html" class="px-4 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-200 transition">&larr; Back to QuickCheck Showcase</a>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8">
+      <!-- Left: Live Brand Customizer -->
+      <div class="lg:col-span-5 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 space-y-4">
+        <h2 class="text-base font-bold text-white">1. 输入你的 IP 名称，右侧实时生成专属版</h2>
+        <div>
+          <label for="wl-name" class="block text-xs text-zinc-400 mb-1">博主 / 社群 / 课程品牌名称</label>
+          <input id="wl-name" type="text" value="阿明AI漫剧实战营" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2 text-sm text-white focus:border-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label for="wl-sub" class="block text-xs text-zinc-400 mb-1">顶部副标题（学员痛点定位）</label>
+          <input id="wl-sub" type="text" value="学员内部专享 · 可灵/即梦防废片运镜体检 + 8视角角色不换脸工作台" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2 text-sm text-white focus:border-emerald-500 outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="wl-price" class="block text-xs text-zinc-400 mb-1">你对外定价</label>
+            <input id="wl-price" type="text" value="¥39.9（学员免费送）" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2 text-sm text-white focus:border-emerald-500 outline-none" />
+          </div>
+          <div>
+            <label for="wl-contact" class="block text-xs text-zinc-400 mb-1">你的引导私域/微信号</label>
+            <input id="wl-contact" type="text" value="微信：aming_ai_video" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2 text-sm text-white focus:border-emerald-500 outline-none" />
+          </div>
+        </div>
+        <div>
+          <label for="wl-color" class="block text-xs text-zinc-400 mb-1">主品牌主题色</label>
+          <select id="wl-color" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2 text-sm text-white focus:border-emerald-500 outline-none">
+            <option value="#10b981|rgba(16,185,129,0.18)">极客翡翠绿 (Emerald)</option>
+            <option value="#3b82f6|rgba(59,130,246,0.18)">科技电光蓝 (Electric Blue)</option>
+            <option value="#f59e0b|rgba(245,158,11,0.18)">影视暗金橙 (Amber Gold)</option>
+            <option value="#a855f7|rgba(168,85,247,0.18)">潮玩霓虹紫 (Studio Purple)</option>
+          </select>
+        </div>
+
+        <div class="pt-3 border-t border-zinc-800 space-y-2.5">
+          <div class="text-xs font-semibold text-zinc-300">两种合作模式（零开发成本当天上线）：</div>
+          <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-400">
+            <strong class="text-emerald-300">模式 A · 60% 分佣分账（¥0 前期成本）</strong>：我们帮你替换好专属名称与你的群引导弹窗，挂你渠道卖 ¥39.9，每单直接分你 ¥24。
+          </div>
+          <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-400">
+            <strong class="text-blue-300">模式 B · ¥999 ($149) 整套白标买断</strong>：一次性买断无水印完整离线工作台 HTML + 浏览器插件 + 全部手册版权，自由作课程高阶赠品无限发。
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <button type="button" id="wl-copy-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">复制合作对接信息</button>
+          <a href="https://x.com/feifeifei12138_" target="_blank" class="py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-semibold border border-zinc-700 transition">X 私信合作</a>
+          <a href="https://t.me/+njX2bY5GZJZlYmU0" target="_blank" class="py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-semibold border border-zinc-700 transition">Telegram</a>
+        </div>
+      </div>
+
+      <!-- Right: Live Preview Card -->
+      <div class="lg:col-span-7 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono text-zinc-400">LIVE WHITE-LABEL PREVIEW</span>
+            <span class="text-xs font-mono text-emerald-400">100% 离线单文件 · 零 API 费用</span>
+          </div>
+
+          <div id="pv-shell" class="rounded-2xl border border-zinc-700/80 bg-zinc-950 p-5 shadow-2xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800">
+              <div class="flex items-center space-x-3">
+                <div id="pv-logo" class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-white text-sm shadow-lg" style="background:#10b981;">阿</div>
+                <div>
+                  <div id="pv-title" class="text-base font-extrabold text-white">阿明AI漫剧实战营 · 专属工作台</div>
+                  <div id="pv-sub" class="text-xs text-zinc-400">学员内部专享 · 可灵/即梦防废片运镜体检 + 8视角角色不换脸工作台</div>
+                </div>
+              </div>
+              <span id="pv-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold" style="background:rgba(16,185,129,0.18);color:#6ee7b7;">¥39.9（学员免费送）</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800">
+                <div class="font-bold text-white mb-1">1. 运镜 6 维体检与一键修复</div>
+                <p class="text-zinc-400">粘贴任意中文/英文视频提示词，毫秒识别 `zoom` 假放大与轴向打架，一键改写到 100 分。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800">
+                <div class="font-bold text-white mb-1">2. 七槽位电影运镜编译器</div>
+                <p class="text-zinc-400">勾选起幅景别、物理推拉摇移与前后景视差，实时生成可灵/即梦/Runway 双语指令。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800">
+                <div class="font-bold text-white mb-1">3. 角色不换脸锚点与四视图</div>
+                <p class="text-zinc-400">自动锁死平柔影棚母版图、单侧左右防翻转、四视图及 3×3 九宫格表情。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800">
+                <div class="font-bold text-white mb-1">4. ShotGuard 浏览器外挂插件</div>
+                <p class="text-zinc-400">可同步分发定制版插件，直接悬浮在可灵/即梦网页输入框旁一键改写。</p>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-zinc-900/80 border border-zinc-800 p-3 flex items-center justify-between text-xs">
+              <span class="text-zinc-400">专属版权与答疑联系：<strong id="pv-contact" class="text-white">微信：aming_ai_video</strong></span>
+              <span class="mono text-[11px] text-zinc-500">Powered by Guopeng Studio</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-zinc-500 mt-4">提示：确定合作后，上述页面中的引导联系方式、价格、主题色与示例均会编译为你完全独立的单文件 HTML 与专属扩展包交付，不出现任何第三方推广链接。</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const nameEl = document.getElementById("wl-name");
+      const subEl = document.getElementById("wl-sub");
+      const priceEl = document.getElementById("wl-price");
+      const contactEl = document.getElementById("wl-contact");
+      const colorEl = document.getElementById("wl-color");
+      const copyBtn = document.getElementById("wl-copy-btn");
+
+      function update() {
+        const name = nameEl.value.trim() || "你的品牌名";
+        const [hex, bg] = colorEl.value.split("|");
+        document.getElementById("pv-logo").textContent = name.charAt(0);
+        document.getElementById("pv-logo").style.background = hex;
+        document.getElementById("pv-title").textContent = name + " · 专属工作台";
+        document.getElementById("pv-sub").textContent = subEl.value.trim();
+        const badge = document.getElementById("pv-badge");
+        badge.textContent = priceEl.value.trim() || "VIP 专属";
+        badge.style.background = bg;
+        badge.style.color = hex;
+        document.getElementById("pv-contact").textContent = contactEl.value.trim() || "联系博主";
+      }
+
+      [nameEl, subEl, priceEl, contactEl, colorEl].forEach((el) => el.addEventListener("input", update));
+      copyBtn.addEventListener("click", () => {
+        const msg = [
+          "你好！我想合作《AI 视频防废片 & 角色一致性工作台》白标/分销方案：",
+          "- 我的频道/社群名：" + nameEl.value.trim(),
+          "- 预计合作方式：[60%分佣分销 / ¥999($149)白标买断]",
+          "- 我的联系方式：" + contactEl.value.trim()
+        ].join("\n");
+        navigator.clipboard?.writeText(msg).then(() => {
+          copyBtn.textContent = "已复制！可发 X / Telegram / 微信 ✓";
+          setTimeout(() => { copyBtn.textContent = "复制合作对接信息"; }, 2000);
+        });
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

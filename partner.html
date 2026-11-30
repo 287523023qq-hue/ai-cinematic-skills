@@ -64,9 +64,10 @@
         </div>
 
         <div class="flex flex-wrap gap-2.5 pt-2">
+          <button type="button" id="wl-download-btn" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">下载我的专属单文件演示 HTML（免服务器即开即用）</button>
           <button type="button" id="wl-copy-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">复制合作对接信息</button>
-          <a href="https://x.com/feifeifei12138_" target="_blank" class="py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-semibold border border-zinc-700 transition">X 私信合作</a>
           <a href="https://t.me/+njX2bY5GZJZlYmU0" target="_blank" class="py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-semibold border border-zinc-700 transition">Telegram</a>
+          <a href="https://github.com/287523023qq-hue/ai-cinematic-skills/issues/new?title=Creator+White-Label+Inquiry" target="_blank" class="py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-semibold border border-zinc-700 transition">GitHub 提交意向</a>
         </div>
       </div>
 
@@ -128,6 +129,11 @@
       const contactEl = document.getElementById("wl-contact");
       const colorEl = document.getElementById("wl-color");
       const copyBtn = document.getElementById("wl-copy-btn");
+      const dlBtn = document.getElementById("wl-download-btn");
+
+      function escHtml(s) {
+        return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+      }
 
       function update() {
         const name = nameEl.value.trim() || "你的品牌名";
@@ -152,9 +158,27 @@
           "- 我的联系方式：" + contactEl.value.trim()
         ].join("\n");
         navigator.clipboard?.writeText(msg).then(() => {
-          copyBtn.textContent = "已复制！可发 X / Telegram / 微信 ✓";
+          copyBtn.textContent = "已复制！可发 Telegram / 微信 ✓";
           setTimeout(() => { copyBtn.textContent = "复制合作对接信息"; }, 2000);
         });
+      });
+
+      dlBtn.addEventListener("click", () => {
+        const name = escHtml(nameEl.value.trim() || "AI 漫剧工作室");
+        const sub = escHtml(subEl.value.trim() || "可灵/即梦运镜体检工作台");
+        const price = escHtml(priceEl.value.trim() || "学员专享");
+        const contact = escHtml(contactEl.value.trim() || "联系博主");
+        const [hex] = colorEl.value.split("|");
+        const safeHex = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : "#10b981";
+        const html = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>${name} · AI视频运镜工作台</title><style>body{margin:0;background:#09090b;color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:24px}.wrap{max-width:780px;margin:0 auto;background:#111115;border:1px solid #27272a;border-radius:16px;padding:24px}.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #27272a;padding-bottom:16px;margin-bottom:18px}.badge{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:${safeHex}26;color:${safeHex};border:1px solid ${safeHex}55}textarea{width:100%;background:#09090b;color:#f4f4f5;border:1px solid #3f3f46;border-radius:10px;padding:12px;font-size:13px;font-family:monospace}button{margin-top:10px;width:100%;padding:11px;border:0;border-radius:10px;background:${safeHex};color:#042f2e;font-weight:800;cursor:pointer}.out{margin-top:14px;padding:14px;border-radius:10px;background:#09090b;border:1px solid #27272a;font-size:13px;line-height:1.6}</style></head><body><div class="wrap"><div class="hdr"><div><h2 style="margin:0">${name} · 专属运镜体检台</h2><p style="margin:4px 0 0;color:#a1a1aa;font-size:13px">${sub}</p></div><span class="badge">${price}</span></div><textarea id="i" rows="4">A cinematic dynamic shot of a car driving fast, zoom in, 4k.</textarea><button onclick="run()">一键检测 &amp; 改写</button><div id="o" class="out">点击按钮立即检查常见“假变焦/多轴打架/缺起落幅”废片风险。</div><p style="margin-top:16px;font-size:12px;color:#71717a">专属答疑与完整版领取：${contact} · Demo</p></div><script>function run(){var t=document.getElementById("i").value.trim(),s=100,f=[];if(!/dolly|truck|orbit|pan|tilt|static|推|拉|摇|移|固定/i.test(t)){s-=30;f.push("缺物理机位机制")}if(/zoom|变焦/i.test(t)&&!/dolly[- ]zoom|希区柯克/i.test(t)){s-=20;f.push("raw zoom易变2D裁剪")}if(/cinematic|epic|4k|8k|电影级|史诗/i.test(t)){s-=15;f.push("含无效情绪词")}if(!/slow|steady|缓慢|匀速/i.test(t)){s-=10;f.push("未限定速度曲线")}if(!/medium|wide|close|中景|近景|特写/i.test(t)){s-=15;f.push("缺起幅景别")}if(!/settle|hold|定格|停稳/i.test(t)){s-=10;f.push("缺落幅停稳")}var fix=t.replace(/zoom\\s*(in|out)?|变焦/gi,"缓慢匀速推镜").replace(/cinematic|epic|dynamic|4k/gi,"");if(!/中景|medium|wide/i.test(fix))fix="中景起幅保持水平并主体居中，"+fix;if(!/停稳|hold|settle/i.test(fix))fix+="，最终减速定格停稳。";document.getElementById("o").innerHTML="<b>得分："+Math.max(0,s)+"/100</b><br>问题："+(f.join("、")||"全部通过")+"<br><br><b>建议改写：</b><br>"+fix.replace(/</g,"&lt;");}run();<\/script></body></html>`;
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "white-label-quickcheck-demo.html";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        dlBtn.textContent = "已下载 white-label-quickcheck-demo.html ✓";
+        setTimeout(() => { dlBtn.textContent = "下载我的专属单文件演示 HTML（免服务器即开即用）"; }, 2500);
       });
       update();
     })();

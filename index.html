@@ -73,15 +73,15 @@
     <div class="flex flex-wrap items-center justify-center gap-4 mb-6">
       <a href="#quickcheck" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-emerald-500/20 flex items-center space-x-2">
         <i data-lucide="scan-search" class="w-4 h-4"></i>
-        <span>Try Free Prompt Linter ($0)</span>
+        <span>Try Free Prompt Linter ($0 · No Sign-Up)</span>
+      </a>
+      <a href="#showcase" class="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 font-semibold text-sm transition-all duration-200 flex items-center space-x-2">
+        <i data-lucide="images" class="w-4 h-4 text-purple-400"></i>
+        <span>View Real Visual Outputs</span>
       </a>
       <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_pages" target="_blank" class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-blue-500/25 flex items-center space-x-2">
         <i data-lucide="layers" class="w-4 h-4"></i>
         <span>Get All 4 Skills Bundle — $9.99 (Save 33%)</span>
-      </a>
-      <a href="https://www.agensi.io/r/CREATOR980D20B?to=/skills/game-universe-studio&utm_source=github_pages" target="_blank" class="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 font-semibold text-sm transition-all duration-200 flex items-center space-x-2">
-        <i data-lucide="gamepad-2" class="w-4 h-4 text-emerald-400"></i>
-        <span>Starter Skill ($1.00)</span>
       </a>
     </div>
     <p class="text-xs text-zinc-500 mb-10">
@@ -195,6 +195,55 @@
               <a href="#custom-service" class="font-semibold text-emerald-400 hover:text-emerald-300">Done-For-You ($49+)</a>
               <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_pages_linter" target="_blank" class="font-semibold text-blue-400 hover:text-blue-300">Unlock 4-in-1 Suite ($9.99) &rarr;</a>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Proof & Production Showcase (#showcase) -->
+  <section id="showcase" class="max-w-6xl mx-auto px-6 pb-8 scroll-mt-24">
+    <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 md:p-8 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-zinc-800/80 mb-6">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/30 mb-2">VERIFIED VISUAL OUTPUTS · REAL WORKFLOW EXAMPLES</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-white">Real Visual Proof: Locked Characters &amp; Stable Camera Paths</h2>
+          <p class="text-xs md:text-sm text-zinc-400 mt-1">Actual unretouched studio outputs generated from the Character Creation &amp; Cinematic Shot skills (no custom LoRA training).</p>
+        </div>
+        <a href="#custom-service" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 shrink-0">Order a Custom Pack ($49 / ¥299) &rarr;</a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
+            <img src="./assets/demo_cinematic_fast.gif" alt="7-slot cinematic camera trajectory demo" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-4">
+            <div class="text-xs font-mono text-emerald-400 mb-1">CINEMATIC SHOT CONTRACT</div>
+            <h3 class="text-sm font-bold text-white mb-1">Locked Camera &amp; Parallax Motion</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Bounded velocity curve, foreground occlusion parallax, and crisp end-frame settle without background warping.</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
+            <img src="./assets/showcase-five-head-shadow.jpg" alt="Character Creation Studio multi-texture master sheet" loading="lazy" class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-4">
+            <div class="text-xs font-mono text-purple-400 mb-1">CHARACTER IDENTITY LOCK</div>
+            <h3 class="text-sm font-bold text-white mb-1">High-Detail Material &amp; Silhouette Sheet</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Consistent brass gears, lace collar, weathered leather, and complex multi-head silhouette preserved cleanly.</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
+            <img src="./assets/showcase-frog-traveler.jpg" alt="Neutral light studio character master turnaround" loading="lazy" class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-4">
+            <div class="text-xs font-mono text-blue-400 mb-1">NEUTRAL STUDIO MASTER</div>
+            <h3 class="text-sm font-bold text-white mb-1">Flat Studio Anchor for Turnarounds</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Uniform studio lighting on neutral backdrop eliminates shadow baking before generating 8-angle views.</p>
           </div>
         </div>
       </div>
@@ -433,7 +482,13 @@
             <h3 class="text-base font-bold text-white mb-2">Character 8-Angle + Shot Pack</h3>
             <p class="text-xs text-zinc-400 leading-relaxed mb-4">Send 1 concept or reference image. Receive a locked master sheet, 8-angle turnaround, 9-expression grid &amp; 10 verified video shot prompts.</p>
           </div>
-          <a href="https://x.com/feifeifei12138_" target="_blank" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold text-center transition">Request via X (@feifeifei12138_)</a>
+          <div class="space-y-2">
+            <a href="https://t.me/+njX2bY5GZJZlYmU0" target="_blank" class="block w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold text-center transition">Request via Telegram Group</a>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="https://github.com/287523023qq-hue/ai-cinematic-skills/issues/new?title=Custom+Asset+Pack+%28%2449%29&body=Target+Tool%3A+%0AReference+Concept%3A+%0ATimeline%3A+" target="_blank" class="py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 text-[11px] font-medium text-center transition">GitHub Brief</a>
+              <a href="https://x.com/feifeifei12138_" target="_blank" class="py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 text-[11px] font-medium text-center transition">X Profile</a>
+            </div>
+          </div>
         </div>
 
         <div class="rounded-xl border border-zinc-800 bg-zinc-950/70 p-5 flex flex-col justify-between">
@@ -459,6 +514,7 @@
       <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_pages" target="_blank" class="hover:text-zinc-300 transition">$9.99 Bundle</a>
       <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/latest" target="_blank" class="hover:text-zinc-300 transition">ShotGuard Extension</a>
       <a href="./partner.html" class="hover:text-zinc-300 transition">Creator White-Label</a>
+      <a href="./privacy.html" class="hover:text-zinc-300 transition">Privacy Policy</a>
       <a href="https://github.com/287523023qq-hue/ai-cinematic-skills" target="_blank" class="hover:text-zinc-300 transition">GitHub Repo</a>
       <a href="https://t.me/+njX2bY5GZJZlYmU0" target="_blank" class="hover:text-zinc-300 transition">Agensi Telegram</a>
       <a href="https://x.com/feifeifei12138_" target="_blank" class="hover:text-zinc-300 transition">X (@feifeifei12138_)</a>

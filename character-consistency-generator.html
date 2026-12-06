@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI Character Consistency & Turnaround Sheet Prompt Generator | ShotGuard</title>
+  <meta name="description" content="Generate studio master portraits, 3-view orthographic turnarounds, 3x3 expression grids, and I2V identity lock prefixes for consistent AI characters in Kling, Jimeng & Runway." />
+  <meta name="keywords" content="ai character consistency prompt generator, character turnaround sheet prompt, model sheet prompt, AI短剧角色一致性三视图" />
+  <link rel="canonical" href="https://287523023qq-hue.github.io/ai-cinematic-skills/character-consistency-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free AI Character Consistency & Turnaround Sheet Prompt Generator | ShotGuard" />
+  <meta property="og:description" content="Generate studio master portraits, 3-view orthographic turnarounds, 3x3 expression grids, and I2V identity lock prefixes for consistent AI characters in Kling, Jimeng & Runway." />
+  <meta property="og:url" content="https://287523023qq-hue.github.io/ai-cinematic-skills/character-consistency-generator.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free AI Character Consistency & Turnaround Sheet Prompt Generator | ShotGuard" />
+  <meta name="twitter:description" content="Generate studio master portraits, 3-view orthographic turnarounds, 3x3 expression grids, and I2V identity lock prefixes for consistent AI characters in Kling, Jimeng & Runway." />
+  <link rel="stylesheet" href="assets/studio.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Free AI Character Consistency & Turnaround Sheet Prompt Generator | ShotGuard", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web, Chrome, Microsoft Edge, Firefox", "url": "https://287523023qq-hue.github.io/ai-cinematic-skills/character-consistency-generator.html", "description": "Generate studio master portraits, 3-view orthographic turnarounds, 3x3 expression grids, and I2V identity lock prefixes for consistent AI characters in Kling, Jimeng & Runway.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why should the master portrait use flat neutral studio lighting?", "acceptedAnswer": {"@type": "Answer", "text": "Dramatic shadows or neon side-lighting get 'baked' into the character's identity when generating turnaround angles, causing face distortion in other scenes."}}, {"@type": "Question", "name": "How do I keep a character consistent across 10 video clips?", "acceptedAnswer": {"@type": "Answer", "text": "Freeze 1 studio master image first, derive a 3-view turnaround and expression sheet from it, and feed the matching angle image + identity lock prefix into each I2V shot."}}]}</script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand"><span class="brand-mark">SG</span><span>ShotGuard Studio</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="">Prompt Fixer</a>
+        <a href="kling-prompt-checker.html" class="">Kling</a>
+        <a href="runway-camera-prompts.html" class="">Runway</a>
+        <a href="sora-veo-motion-guide.html" class="">Sora & Veo</a>
+        <a href="jimeng-zh.html" class="">即梦/可灵中文版</a>
+        <a href="camera-movements-library.html" class="">40+ Movements</a>
+        <a href="character-consistency-generator.html" class="active">Character Lock</a>
+        <a href="install.html" class="nav-cta">Install Extension</a>
+      </div>
+    </div>
+  </nav>
+  <main class="wrap">
+    
+    <header class="hero">
+      <div class="kicker">🧬 Free Character Consistency Studio · EN &amp; 中文</div>
+      <h1>AI Character Turnaround &amp; Consistency Lock Sheet Generator</h1>
+      <p>Stop characters from changing faces between shots. Lock immutable facial, hair, and palette anchors once, then generate studio master sheets, 3-view turnarounds, and 3×3 expression grids ready for Kling, Jimeng &amp; Runway I2V.</p>
+    </header>
+    <section class="card" style="margin-bottom:20px;">
+      <div class="cards-2" style="margin-bottom:14px;">
+        <div><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:5px;">Character Role &amp; Age / 角色身份年龄</label><input type="text" id="ch-role" value="24-year-old stoic martial arts swordswoman, tall athletic build" /></div>
+        <div><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:5px;">Immutable Face Anchors / 面部不可变锚点</label><input type="text" id="ch-face" value="oval porcelain face, sharp amber phoenix eyes, tiny mole beneath right eye, straight brows, neutral closed lips" /></div>
+        <div><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:5px;">Hair &amp; Ornaments / 发型与发饰</label><input type="text" id="ch-hair" value="waist-length jet-black high ponytail fastened with a silver cloud hair crown, two loose wispy front strands" /></div>
+        <div><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:5px;">Outfit Layers &amp; 3-Color Palette / 服装材质与三色板</label><input type="text" id="ch-outfit" value="matte moon-white high-collar narrow-sleeve robe over obsidian inner tunic, deep teal leather waist belt with silver clasp and one jade pendant" /></div>
+      </div>
+      <button type="button" id="ch-gen" class="btn btn-primary">⚡ Generate 4-Asset Character Lock Pack</button>
+    </section>
+    <section class="cards-2" id="ch-out"></section>
+    
+    <section class="sec">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list"><div class="faq-item"><h3>Why should the master portrait use flat neutral studio lighting?</h3><p>Dramatic shadows or neon side-lighting get 'baked' into the character's identity when generating turnaround angles, causing face distortion in other scenes.</p></div>
+<div class="faq-item"><h3>How do I keep a character consistent across 10 video clips?</h3><p>Freeze 1 studio master image first, derive a 3-view turnaround and expression sheet from it, and feed the matching angle image + identity lock prefix into each I2V shot.</p></div></div>
+    </section>
+    <section class="cta-strip">
+      <div>
+        <h2 style="font-size:20px;margin-bottom:6px;">Check prompts directly inside Kling, Runway, Sora, Veo & Jimeng</h2>
+        <p style="font-size:13.5px;color:var(--muted);">ShotGuard v1.3 runs 100% locally in Edge, Chrome, Firefox & Tampermonkey. Zero sign-up, zero tracking.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="install.html" class="btn btn-primary">⚡ Install Free Extension v1.3</a>
+        <a href="camera-movements-library.html" class="btn">🎬 Browse 40+ Camera Prompts</a>
+      </div>
+    </section>
+    <footer class="footer">
+    <div>© 2026 ShotGuard AI Video Prompt Studio · 100% Client-Side, Zero Tracking</div>
+    <div class="footer-links">
+      <a href="index.html">Prompt Fixer</a>
+      <a href="kling-prompt-checker.html">Kling Checker</a>
+      <a href="runway-camera-prompts.html">Runway Gen-4</a>
+      <a href="sora-veo-motion-guide.html">Sora & Veo 3</a>
+      <a href="jimeng-zh.html">即梦/可灵中文工具</a>
+      <a href="camera-movements-library.html">40+ Camera Moves</a>
+      <a href="character-consistency-generator.html">Character Lock</a>
+      <a href="install.html">Browser Extension</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+  </main>
+  <script src="assets/shotguard-web.js"></script>
+  <script>
+    (function() {
+      function gen() {
+        const role = document.getElementById("ch-role").value.trim();
+        const face = document.getElementById("ch-face").value.trim();
+        const hair = document.getElementById("ch-hair").value.trim();
+        const outfit = document.getElementById("ch-outfit").value.trim();
+        const anchor = `IMMUTABLE CHARACTER ANCHOR: ${role}; Face: ${face}; Hair: ${hair}; Outfit & Palette: ${outfit}.`;
+        const cards = [
+          {
+            title: "1. Neutral Studio Master Portrait (Generate First & Freeze)",
+            text: `${anchor} Full-body front-facing standing pose, arms slightly away from sides, eye-level framing, neutral relaxed expression with lips gently closed. Even soft studio lighting (NO dramatic side shadows baked onto face), plain seamless light-gray background. Realistic 35mm cinema texture, no text, no watermark.`
+          },
+          {
+            title: "2. 3-View Orthographic Turnaround Sheet (Attach Master Ref)",
+            text: `Strictly preserve 100% facial identity, hair ornaments, outfit layers, and exact accessory count from the attached Master reference image. ${anchor} 16:9 horizontal character model sheet showing front view, 90-degree side profile, and back view aligned on identical head/feet baselines. Even soft studio light, plain light-gray seamless backdrop, no text labels.`
+          },
+          {
+            title: "3. 3×3 Expression Sheet (For Close-Up I2V Shots)",
+            text: `Use the attached Master portrait as the sole identity source; modify ONLY facial muscles and gaze while locking face shape, hairline, ornaments, and rendering style. ${anchor} Clean 3x3 grid of close-up portraits on plain light-gray backdrop: calm neutral, subtle smirk, startled, restrained tears, fierce anger, warm smile, pensive frown, alert side glance, determined resolve. No text.`
+          },
+          {
+            title: "4. Video I2V Identity Lock Prefix (Paste Into Kling/Runway/Jimeng)",
+            text: `Preserve exact character identity (${role}, ${face}, ${hair}, ${outfit}) from the reference frame with zero facial morphing, zero outfit palette drift, and exact accessory count preserved throughout the shot.`
+          }
+        ];
+        const out = document.getElementById("ch-out");
+        out.innerHTML = cards.map((c, idx) => `
+          <div class="item-card">
+            <h3>${c.title}</h3>
+            <div class="code-snippet" id="ch-pre-${idx}"></div>
+            <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:12px;align-self:flex-start;" data-idx="${idx}">📋 Copy Prompt</button>
+          </div>
+        `).join("");
+        cards.forEach((c, idx) => { document.getElementById("ch-pre-" + idx).textContent = c.text; });
+        out.querySelectorAll("[data-idx]").forEach(b => b.addEventListener("click", () => {
+          ShotGuardWeb.copyText(document.getElementById("ch-pre-" + b.getAttribute("data-idx")).textContent, "Character lock prompt copied!");
+        }));
+      }
+      document.getElementById("ch-gen").addEventListener("click", gen);
+      gen();
+    })();
+    </script>
+</body>
+</html>

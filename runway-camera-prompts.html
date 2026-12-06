@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runway Gen-4 Camera Control Prompt Checker & Templates (Free) | ShotGuard</title>
+  <meta name="description" content="Validate and rewrite Runway Gen-3 & Gen-4 camera motion prompts. Eliminate multi-axis warping, buzzword fluff, and unstable endings in 5ms." />
+  <meta name="keywords" content="runway gen 4 camera control prompts, runway camera motion prompt generator, runway prompt linter, ai video dolly prompt" />
+  <link rel="canonical" href="https://287523023qq-hue.github.io/ai-cinematic-skills/runway-camera-prompts.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Runway Gen-4 Camera Control Prompt Checker & Templates (Free) | ShotGuard" />
+  <meta property="og:description" content="Validate and rewrite Runway Gen-3 & Gen-4 camera motion prompts. Eliminate multi-axis warping, buzzword fluff, and unstable endings in 5ms." />
+  <meta property="og:url" content="https://287523023qq-hue.github.io/ai-cinematic-skills/runway-camera-prompts.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Runway Gen-4 Camera Control Prompt Checker & Templates (Free) | ShotGuard" />
+  <meta name="twitter:description" content="Validate and rewrite Runway Gen-3 & Gen-4 camera motion prompts. Eliminate multi-axis warping, buzzword fluff, and unstable endings in 5ms." />
+  <link rel="stylesheet" href="assets/studio.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Runway Gen-4 Camera Control Prompt Checker & Templates (Free) | ShotGuard", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web, Chrome, Microsoft Edge, Firefox", "url": "https://287523023qq-hue.github.io/ai-cinematic-skills/runway-camera-prompts.html", "description": "Validate and rewrite Runway Gen-3 & Gen-4 camera motion prompts. Eliminate multi-axis warping, buzzword fluff, and unstable endings in 5ms.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best prompt order for Runway camera motion?", "acceptedAnswer": {"@type": "Answer", "text": "Lead with start framing + horizon lock, then the single physical rig mechanism and pace curve, then subtle subject motion, foreground parallax, and an explicit end-frame settle."}}, {"@type": "Question", "name": "Does the ShotGuard browser extension work inside app.runwayml.com?", "acceptedAnswer": {"@type": "Answer", "text": "Yes! Install ShotGuard v1.3 on Chrome, Edge, or Firefox to get a live floating physics badge directly beside Runway's prompt box."}}]}</script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand"><span class="brand-mark">SG</span><span>ShotGuard Studio</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="">Prompt Fixer</a>
+        <a href="kling-prompt-checker.html" class="">Kling</a>
+        <a href="runway-camera-prompts.html" class="active">Runway</a>
+        <a href="sora-veo-motion-guide.html" class="">Sora & Veo</a>
+        <a href="jimeng-zh.html" class="">即梦/可灵中文版</a>
+        <a href="camera-movements-library.html" class="">40+ Movements</a>
+        <a href="character-consistency-generator.html" class="">Character Lock</a>
+        <a href="install.html" class="nav-cta">Install Extension</a>
+      </div>
+    </div>
+  </nav>
+  <main class="wrap">
+    
+    <header class="hero">
+      <div class="kicker">🎥 Runway Gen-3 / Gen-4 Motion Contract Linter</div>
+      <h1>Runway Gen-4 Camera Control &amp; Motion Prompt Fixer</h1>
+      <p>Turn vague adjectives like "cinematic" and "dynamic" into exact physical rig commands (dolly, lateral truck, locked rack focus, crane arc) that Runway executes cleanly on the first take.</p>
+    </header>
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>1. Paste Your AI Video Prompt (5ms Local Linter)</span>
+          <label style="font-size:12px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:6px;">
+            <input type="checkbox" id="sg-i2v" checked /> Image-to-Video Lock
+          </label>
+        </div>
+        <div class="demo-row"><button type="button" class="chip" data-demo="Dynamic movie quality tracking shot zooming into a sports car while panning and tilting down, ultra realistic 4k.">Runway Multi-Axis Collision</button>
+<button type="button" class="chip" data-demo="Stunning luxury watch commercial, cool camera movement zooming in, masterpiece lighting.">Runway Product Commercial</button>
+<button type="button" class="chip" data-demo="Locked tripod with zero camera movement. Perform a smooth 3-second rack focus from the foreground coffee cup onto the subject's eyes in the background, continuous warm lighting, holding steady.">Runway Locked Rack Focus</button></div>
+        <textarea id="sg-input">Dynamic movie quality tracking shot zooming into a sports car while panning and tilting down, ultra realistic 4k.</textarea>
+        <div class="fix-out">
+          <div class="fix-out-head">
+            <strong style="font-size:13px;color:#6ee7b7;">⚡ 1-Click Safe Camera Rewrite</strong>
+            <span id="sg-delta" class="badge b-PASS">100/100</span>
+            <button type="button" id="sg-copy" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">📋 Copy Safe Prompt</button>
+          </div>
+          <div id="sg-fixed" class="fix-pre"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>2. 10-Point Camera Physics Audit (C01–C10)</span></div>
+        <div class="score-box">
+          <div id="sg-score" class="score-big">--</div>
+          <div>
+            <span id="sg-badge" class="badge b-WARN">CHECKING</span>
+            <p id="sg-desc" style="font-size:13px;color:var(--muted);"></p>
+          </div>
+        </div>
+        <div id="sg-findings" class="findings"></div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>Copy-Paste Runway Gen-4 Camera Contracts</h2>
+      <div class="cards-2">
+        <div class="item-card"><h3>Lateral Parallax Truck</h3><div class="code-snippet">Starting from a wide establishing shot with level horizon, perform a steady 6-second lateral truck left past the centered subject; crisp foreground pillars glide across frame edges creating clear 3D parallax while background architecture stays rigid, settling cleanly.</div></div>
+        <div class="item-card"><h3>Locked Tripod Rack Focus</h3><div class="code-snippet">Locked tripod with zero camera movement and rigid framing. Perform a smooth 3-second rack focus from foreground subject eyes onto the key object on the background table; continuous non-flickering light, holding sharp for final second.</div></div>
+      </div>
+    </section>
+    
+    <section class="sec">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list"><div class="faq-item"><h3>What is the best prompt order for Runway camera motion?</h3><p>Lead with start framing + horizon lock, then the single physical rig mechanism and pace curve, then subtle subject motion, foreground parallax, and an explicit end-frame settle.</p></div>
+<div class="faq-item"><h3>Does the ShotGuard browser extension work inside app.runwayml.com?</h3><p>Yes! Install ShotGuard v1.3 on Chrome, Edge, or Firefox to get a live floating physics badge directly beside Runway's prompt box.</p></div></div>
+    </section>
+    <section class="cta-strip">
+      <div>
+        <h2 style="font-size:20px;margin-bottom:6px;">Check prompts directly inside Kling, Runway, Sora, Veo & Jimeng</h2>
+        <p style="font-size:13.5px;color:var(--muted);">ShotGuard v1.3 runs 100% locally in Edge, Chrome, Firefox & Tampermonkey. Zero sign-up, zero tracking.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="install.html" class="btn btn-primary">⚡ Install Free Extension v1.3</a>
+        <a href="camera-movements-library.html" class="btn">🎬 Browse 40+ Camera Prompts</a>
+      </div>
+    </section>
+    <footer class="footer">
+    <div>© 2026 ShotGuard AI Video Prompt Studio · 100% Client-Side, Zero Tracking</div>
+    <div class="footer-links">
+      <a href="index.html">Prompt Fixer</a>
+      <a href="kling-prompt-checker.html">Kling Checker</a>
+      <a href="runway-camera-prompts.html">Runway Gen-4</a>
+      <a href="sora-veo-motion-guide.html">Sora & Veo 3</a>
+      <a href="jimeng-zh.html">即梦/可灵中文工具</a>
+      <a href="camera-movements-library.html">40+ Camera Moves</a>
+      <a href="character-consistency-generator.html">Character Lock</a>
+      <a href="install.html">Browser Extension</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+  </main>
+  <script src="assets/shotguard-web.js"></script>
+  <script>ShotGuardWeb.mountWidget({lang:"en"});</script>
+</body>
+</html>

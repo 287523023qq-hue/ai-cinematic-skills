@@ -1,927 +1,128 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Game & Visual Asset Studio Suite — Verified Agensi Skills by Guopeng</title>
-  <meta name="description" content="Production-ready AI Agent Skills (Claude Code, Cursor, Codex, Antigravity) for Runway, Kling AI, Midjourney, and WebGL games. Official contributor to claude-skills v2.14.15.">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    code, pre { font-family: 'JetBrains Mono', monospace; }
-    .bg-grid {
-      background-size: 40px 40px;
-      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShotGuard — Free AI Video Camera Prompt Checker & Fixer (Kling, Runway, Sora, Veo, Jimeng)</title>
+  <meta name="description" content="Free offline AI video camera prompt linter and 1-click safe rewriter. Catch 2D zoom traps, multi-axis collisions, and subject drift in Kling, Runway Gen-4, Sora, Veo 3, Hailuo & Jimeng prompts." />
+  <meta name="keywords" content="ai video prompt checker, kling ai camera prompts, runway gen 4 camera control, sora camera motion, veo 3 prompt fixer, jimeng prompt" />
+  <link rel="canonical" href="https://287523023qq-hue.github.io/ai-cinematic-skills/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ShotGuard — Free AI Video Camera Prompt Checker & Fixer (Kling, Runway, Sora, Veo, Jimeng)" />
+  <meta property="og:description" content="Free offline AI video camera prompt linter and 1-click safe rewriter. Catch 2D zoom traps, multi-axis collisions, and subject drift in Kling, Runway Gen-4, Sora, Veo 3, Hailuo & Jimeng prompts." />
+  <meta property="og:url" content="https://287523023qq-hue.github.io/ai-cinematic-skills/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShotGuard — Free AI Video Camera Prompt Checker & Fixer (Kling, Runway, Sora, Veo, Jimeng)" />
+  <meta name="twitter:description" content="Free offline AI video camera prompt linter and 1-click safe rewriter. Catch 2D zoom traps, multi-axis collisions, and subject drift in Kling, Runway Gen-4, Sora, Veo 3, Hailuo & Jimeng prompts." />
+  <link rel="stylesheet" href="assets/studio.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ShotGuard — Free AI Video Camera Prompt Checker & Fixer (Kling, Runway, Sora, Veo, Jimeng)", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web, Chrome, Microsoft Edge, Firefox", "url": "https://287523023qq-hue.github.io/ai-cinematic-skills/", "description": "Free offline AI video camera prompt linter and 1-click safe rewriter. Catch 2D zoom traps, multi-axis collisions, and subject drift in Kling, Runway Gen-4, Sora, Veo 3, Hailuo & Jimeng prompts.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do AI video generators warp faces or zoom flatly like a 2D photo?", "acceptedAnswer": {"@type": "Answer", "text": "Words like 'cinematic', 'dynamic', and raw 'zoom in' give the model no 3D camera rig trajectory. Replacing raw zoom with a single physical rig motion ('slow steady dolly-in along the optical axis') plus horizon lock and end-frame settle prevents 2D scaling and warping."}}, {"@type": "Question", "name": "Does ShotGuard send my prompts to any server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both this web studio and the ShotGuard browser extension run 100% locally in your browser using deterministic regex rules. Zero data leaves your device."}}, {"@type": "Question", "name": "Which AI video platforms are supported?", "acceptedAnswer": {"@type": "Answer", "text": "ShotGuard works for Kling AI, Jimeng / Dreamina, Runway Gen-3/Gen-4, OpenAI Sora, Google Veo / Flow, Hailuo AI, Wan, PixVerse, and Pika."}}]}</script>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen selection:bg-blue-600 selection:text-white bg-grid">
-
-  <!-- Ambient Glow -->
-  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] bg-gradient-to-b from-blue-600/20 via-indigo-600/10 to-transparent blur-3xl pointer-events-none -z-10"></div>
-
-  <!-- Navbar -->
-  <nav class="border-b border-zinc-800/70 bg-zinc-950/75 backdrop-blur-xl sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-bold text-white shadow-md">
-          <i data-lucide="clapperboard" class="w-4 h-4"></i>
-        </div>
-        <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">AI Studio Skills</span>
-        <span class="hidden sm:inline-flex items-center space-x-1 text-xs px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/25 font-medium">
-          <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
-          <span>Verified Creator</span>
-        </span>
-      </div>
-      <div class="flex items-center space-x-3">
-        <a href="./partner.html" class="hidden md:inline-flex text-xs px-3 py-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 items-center space-x-1.5 transition-all duration-200">
-          <i data-lucide="handshake" class="w-3.5 h-3.5"></i>
-          <span>Creators / White-Label</span>
-        </a>
-        <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/latest" target="_blank" class="text-xs px-3 py-1.5 rounded-xl border border-zinc-700/80 bg-zinc-900/80 hover:bg-zinc-800 text-zinc-200 hover:text-white flex items-center space-x-1.5 transition-all duration-200">
-          <i data-lucide="puzzle" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span>Chrome Copilot</span>
-        </a>
-        <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_pages" target="_blank" class="text-xs font-semibold px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition-all duration-200 shadow-sm hover:shadow-blue-500/25 flex items-center space-x-1.5">
-          <i data-lucide="package-check" class="w-3.5 h-3.5"></i>
-          <span>4-in-1 Bundle ($9.99)</span>
-        </a>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand"><span class="brand-mark">SG</span><span>ShotGuard Studio</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Prompt Fixer</a>
+        <a href="kling-prompt-checker.html" class="">Kling</a>
+        <a href="runway-camera-prompts.html" class="">Runway</a>
+        <a href="sora-veo-motion-guide.html" class="">Sora & Veo</a>
+        <a href="jimeng-zh.html" class="">即梦/可灵中文版</a>
+        <a href="camera-movements-library.html" class="">40+ Movements</a>
+        <a href="character-consistency-generator.html" class="">Character Lock</a>
+        <a href="install.html" class="nav-cta">Install Extension</a>
       </div>
     </div>
   </nav>
-
-  <!-- Hero Section -->
-  <section class="max-w-4xl mx-auto px-6 pt-16 pb-12 text-center">
-    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-300 text-xs mb-7">
-      <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-      <span>2 Skills Merged into <strong class="text-white">claude-skills v2.14.15</strong> · Verified on Agensi</span>
-    </div>
-    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-      Stop Burning GPU Credits on <br/>
-      <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-emerald-400 bg-clip-text text-transparent">Warped AI Motion &amp; Faces.</span>
-    </h1>
-    <p class="text-base md:text-xl text-zinc-400 max-w-2xl mx-auto mb-8 leading-relaxed">
-      Deterministic <code class="text-zinc-200 bg-zinc-900 px-1.5 py-0.5 rounded border border-zinc-800 text-sm">SKILL.md</code> production pipelines for Claude Code, Cursor, Codex, and Antigravity. Lock 8-angle character continuity, 7-slot Hollywood camera paths, and browser game architectures.
-    </p>
-
-    <!-- Hero CTA Buttons -->
-    <div class="flex flex-wrap items-center justify-center gap-4 mb-6">
-      <a href="#quickcheck" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-emerald-500/20 flex items-center space-x-2">
-        <i data-lucide="scan-search" class="w-4 h-4"></i>
-        <span>Try Free Prompt Linter ($0 · No Sign-Up)</span>
-      </a>
-      <a href="#showcase" class="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 font-semibold text-sm transition-all duration-200 flex items-center space-x-2">
-        <i data-lucide="images" class="w-4 h-4 text-purple-400"></i>
-        <span>View Real Visual Outputs</span>
-      </a>
-      <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_pages" target="_blank" class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-blue-500/25 flex items-center space-x-2">
-        <i data-lucide="layers" class="w-4 h-4"></i>
-        <span>Get All 4 Skills Bundle — $9.99 (Save 33%)</span>
-      </a>
-    </div>
-    <p class="text-xs text-zinc-500 mb-10">
-      Security-scanned · Money-back guarantee · New Agensi accounts receive <span class="text-emerald-400 font-medium">$0.99 signup credit</span>
-    </p>
-
-    <!-- Trust Badges Row -->
-    <div class="flex flex-wrap items-center justify-center gap-3">
-      <a href="https://github.com/alirezarezvani/claude-skills/pull/1132" target="_blank" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-800 hover:border-emerald-500/40 text-xs font-mono text-zinc-300 flex items-center space-x-2 transition">
-        <i data-lucide="git-merge" class="w-3.5 h-3.5 text-emerald-400"></i>
-        <span>claude-skills #1132 Merged</span>
-      </a>
-      <a href="https://github.com/alirezarezvani/claude-skills/releases/tag/v2.14.15" target="_blank" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-800 hover:border-emerald-500/40 text-xs font-mono text-zinc-300 flex items-center space-x-2 transition">
-        <i data-lucide="git-merge" class="w-3.5 h-3.5 text-emerald-400"></i>
-        <span>claude-skills #1162 (v2.14.15)</span>
-      </a>
-      <span class="px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-800 text-xs font-mono text-zinc-300 flex items-center space-x-2">
-        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-400"></i>
-        <span>Agensi Security Scan Pass</span>
-      </span>
-    </div>
-  </section>
-
-  <!-- Interactive Browser Playground: Camera Prompt QuickCheck ($0 MIT) -->
-  <section id="quickcheck" class="max-w-6xl mx-auto px-6 pb-8 scroll-mt-24">
-    <div class="rounded-2xl border border-emerald-500/35 bg-zinc-900/75 p-6 md:p-8 shadow-2xl">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-zinc-800/80">
-        <div>
-          <div class="inline-flex items-center space-x-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">FREE &amp; MIT OPEN SOURCE</span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-zinc-800 text-zinc-300 border border-zinc-700">Rules C01–C06 · Zero API Keys</span>
-          </div>
-          <h2 class="text-2xl md:text-3xl font-bold text-white">Camera Prompt QuickCheck — Live Pre-Flight Linter</h2>
-          <p class="text-xs md:text-sm text-zinc-400 mt-1">
-            Audit Runway Gen-4, Kling, Sora &amp; Veo prompts directly in your browser before spending generation credits. Identical deterministic logic to our CLI/Agent skill.
-          </p>
+  <main class="wrap">
+    
+    <header class="hero">
+      <div class="kicker">⚡ 100% Free · Offline Deterministic Engine · v1.3</div>
+      <h1>Fix AI Video Camera Drift &amp; 2D Zoom Bugs Before You Burn Credits</h1>
+      <p>Paste any Kling, Runway, Sora, Veo, Hailuo, or Jimeng prompt. ShotGuard catches 10 camera-physics failure traps in 5ms and compiles a clean 6-slot Motion Contract ready to paste.</p>
+      <div class="hero-actions">
+        <a href="install.html" class="btn btn-primary">⚡ Install Free Browser Extension (Edge / Chrome / Firefox)</a>
+        <a href="jimeng-zh.html" class="btn">🇨🇳 切换到即梦 / 可灵中文工作台</a>
+      </div>
+    </header>
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>1. Paste Your AI Video Prompt (5ms Local Linter)</span>
+          <label style="font-size:12px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:6px;">
+            <input type="checkbox" id="sg-i2v" checked /> Image-to-Video Lock
+          </label>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/latest" target="_blank" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center space-x-1.5 transition">
-            <i data-lucide="puzzle" class="w-3.5 h-3.5"></i>
-            <span>Chrome Extension (.zip)</span>
-          </a>
-          <a href="https://raw.githubusercontent.com/287523023qq-hue/camera-prompt-quickcheck/main/userscript/shotguard.user.js" target="_blank" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 text-xs font-semibold flex items-center space-x-1.5 transition">
-            <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span>Userscript (.user.js)</span>
-          </a>
-          <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck" target="_blank" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 text-xs font-semibold flex items-center space-x-1.5 transition">
-            <i data-lucide="terminal" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>Python CLI (MIT)</span>
-          </a>
-          <a href="https://www.agensi.io/r/CREATOR980D20B?to=/skills/camera-prompt-quickcheck&amp;utm_source=github_pages_linter" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center space-x-1.5 transition">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>Agensi ($0)</span>
-          </a>
+        <div class="demo-row"><button type="button" class="chip" data-demo="A cinematic dynamic epic shot of a samurai in neon rain, zoom in while orbiting and tilting up, 8k masterpiece.">Sample 1: Dolly+Zoom Warping</button>
+<button type="button" class="chip" data-demo="Stunning luxury perfume bottle commercial, random camera movement zooming closely, awesome transition, 4k.">Sample 2: Product Logo Melt</button>
+<button type="button" class="chip" data-demo="电影感大片，8K超高清，镜头一边变焦拉近一边环绕古风白衣女侠，震撼炫酷运镜，先拔剑然后转身飞上屋顶再特写眼神。">Sample 3: 中文古风推镜翻车</button></div>
+        <textarea id="sg-input">A cinematic dynamic epic shot of a samurai in neon rain, zoom in while orbiting and tilting up, 8k masterpiece.</textarea>
+        <div class="fix-out">
+          <div class="fix-out-head">
+            <strong style="font-size:13px;color:#6ee7b7;">⚡ 1-Click Safe Camera Rewrite</strong>
+            <span id="sg-delta" class="badge b-PASS">100/100</span>
+            <button type="button" id="sg-copy" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">📋 Copy Safe Prompt</button>
+          </div>
+          <div id="sg-fixed" class="fix-pre"></div>
         </div>
       </div>
-
-      <div class="grid lg:grid-cols-12 gap-6 pt-6">
-        <!-- Input + Presets -->
-        <div class="lg:col-span-6 space-y-3">
-          <div class="flex items-center justify-between">
-            <label for="qc-input" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Video Prompt to Audit</label>
-            <span class="text-[11px] font-mono text-zinc-500">EN &amp; 中文 supported</span>
-          </div>
-          <textarea id="qc-input" rows="4" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500/70 focus:outline-none p-4 text-sm text-zinc-100 font-mono leading-relaxed" placeholder="Paste any Runway, Kling, Sora, or Veo shot prompt...">A cinematic dynamic shot of a car driving fast, zoom in, epic lighting, 4k.</textarea>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-preset="broken" class="qc-preset px-3 py-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/50 border border-red-800/50 text-[11px] font-mono text-red-300 transition">Preset: Broken Zoom (10/100)</button>
-            <button type="button" data-preset="collision" class="qc-preset px-3 py-1.5 rounded-lg bg-amber-950/40 hover:bg-amber-900/50 border border-amber-800/50 text-[11px] font-mono text-amber-300 transition">Preset: Dolly+Zoom Clash</button>
-            <button type="button" data-preset="pass" class="qc-preset px-3 py-1.5 rounded-lg bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-800/50 text-[11px] font-mono text-emerald-300 transition">Preset: Fixed Dolly (100/100)</button>
-            <button type="button" data-preset="zh" class="qc-preset px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-[11px] font-mono text-zinc-300 transition">预设: 中文推镜 (100/100)</button>
-          </div>
-          <div class="rounded-xl bg-zinc-950/80 border border-zinc-800/80 p-3 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-            <span class="truncate">lint_camera_prompt.py --json</span>
-            <a href="https://www.agensi.io/r/CREATOR980D20B?to=/skills/cinematic-shot-prompting&utm_source=github_pages_linter" target="_blank" class="text-blue-400 hover:text-blue-300 shrink-0 ml-3 font-sans font-semibold">Auto-fix with 7-Slot Compiler ($3.99) &rarr;</a>
+      <div class="card">
+        <div class="card-title"><span>2. 10-Point Camera Physics Audit (C01–C10)</span></div>
+        <div class="score-box">
+          <div id="sg-score" class="score-big">--</div>
+          <div>
+            <span id="sg-badge" class="badge b-WARN">CHECKING</span>
+            <p id="sg-desc" style="font-size:13px;color:var(--muted);"></p>
           </div>
         </div>
-
-        <!-- Live Score & Findings -->
-        <div class="lg:col-span-6 flex flex-col justify-between rounded-xl bg-zinc-950 border border-zinc-800 p-5 space-y-4">
-          <div class="flex items-center justify-between border-b border-zinc-800/80 pb-3">
-            <div>
-              <div class="text-[11px] font-mono text-zinc-500 uppercase">Physics Pre-Flight Score</div>
-              <div class="flex items-baseline space-x-2 mt-0.5">
-                <span id="qc-score" class="text-3xl font-extrabold font-mono text-red-400">10/100</span>
-                <span id="qc-status" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-red-500/15 text-red-300 border border-red-500/30">HIGH_RISK</span>
-              </div>
-            </div>
-            <div id="qc-summary" class="text-right text-xs text-zinc-400 font-mono">5 defects flagged</div>
-          </div>
-
-          <div id="qc-findings" class="space-y-2.5 max-h-48 overflow-y-auto pr-1 text-xs"></div>
-
-          <!-- Instant Auto-Fix Safe Rewrite -->
-          <div class="rounded-xl border border-emerald-500/30 bg-emerald-950/15 p-3.5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center space-x-2">
-                <span class="text-[11px] font-mono font-semibold text-emerald-300 uppercase">Instant Safe Rewrite</span>
-                <span id="qc-rewrite-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">100/100 PASS</span>
-              </div>
-              <button type="button" id="qc-copy-btn" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold transition flex items-center space-x-1">
-                <i data-lucide="copy" class="w-3 h-3"></i>
-                <span>Copy Rewrite</span>
-              </button>
-            </div>
-            <p id="qc-rewrite-text" class="text-xs font-mono text-emerald-100/90 leading-relaxed select-all break-words"></p>
-          </div>
-
-          <div class="pt-2 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-            <span class="text-zinc-500">Need 7-slot contracts + 8-angle character lock, or no-code custom delivery?</span>
-            <div class="flex items-center space-x-3">
-              <a href="#custom-service" class="font-semibold text-emerald-400 hover:text-emerald-300">Done-For-You ($49+)</a>
-              <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_pages_linter" target="_blank" class="font-semibold text-blue-400 hover:text-blue-300">Unlock 4-in-1 Suite ($9.99) &rarr;</a>
-            </div>
-          </div>
-        </div>
+        <div id="sg-findings" class="findings"></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Visual Proof & Production Showcase (#showcase) -->
-  <section id="showcase" class="max-w-6xl mx-auto px-6 pb-8 scroll-mt-24">
-    <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 md:p-8 shadow-xl">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-zinc-800/80 mb-6">
-        <div>
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/30 mb-2">VERIFIED VISUAL OUTPUTS · REAL WORKFLOW EXAMPLES</span>
-          <h2 class="text-2xl md:text-3xl font-bold text-white">Real Visual Proof: Locked Characters &amp; Stable Camera Paths</h2>
-          <p class="text-xs md:text-sm text-zinc-400 mt-1">Actual unretouched studio outputs generated from the Character Creation &amp; Cinematic Shot skills (no custom LoRA training).</p>
-        </div>
-        <a href="#custom-service" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 shrink-0">Order a Custom Pack ($49 / ¥299) &rarr;</a>
+    </section>
+    <section class="sec">
+      <h2>Specialized Free Tools by AI Video Model</h2>
+      <p class="sec-sub">Choose your target video generator for model-tuned camera rules, ready-to-paste templates, and consistency workflows.</p>
+      <div class="cards-3">
+        <a href="kling-prompt-checker.html" class="item-card"><h3>Kling AI Prompt Checker</h3><p>Fix Kling 2D zoom cropping, face drift, and multi-axis collapse with optical dolly contracts.</p></a>
+        <a href="runway-camera-prompts.html" class="item-card"><h3>Runway Gen-4 Camera Linter</h3><p>Clean single-axis pan, truck, rack-focus &amp; parallax prompts tuned for Runway Gen-3/Gen-4.</p></a>
+        <a href="sora-veo-motion-guide.html" class="item-card"><h3>Sora &amp; Veo 3 Motion Guide</h3><p>Compile physical rig trajectories with pace curves and end-frame holds for Sora &amp; Google Veo.</p></a>
+        <a href="jimeng-zh.html" class="item-card"><h3>即梦 / 可灵防废片中文工具</h3><p>专为中文 AI 短剧、漫剧与电商带货打造的 10 项运镜防崩体检与一键改写器。</p></a>
+        <a href="camera-movements-library.html" class="item-card"><h3>40+ Cinema Camera Library</h3><p>Filterable bilingual library of 30+ verified physical camera moves with 1-click copy.</p></a>
+        <a href="character-consistency-generator.html" class="item-card"><h3>Character Turnaround Lock</h3><p>Generate neutral studio master sheets, 3-view turnarounds, and 3x3 expression grids.</p></a>
       </div>
-
-      <div class="grid md:grid-cols-3 gap-5">
-        <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 overflow-hidden flex flex-col">
-          <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
-            <img src="./assets/demo_cinematic_fast.gif" alt="7-slot cinematic camera trajectory demo" loading="lazy" class="w-full h-full object-cover" />
-          </div>
-          <div class="p-4">
-            <div class="text-xs font-mono text-emerald-400 mb-1">CINEMATIC SHOT CONTRACT</div>
-            <h3 class="text-sm font-bold text-white mb-1">Locked Camera &amp; Parallax Motion</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">Bounded velocity curve, foreground occlusion parallax, and crisp end-frame settle without background warping.</p>
-          </div>
-        </div>
-
-        <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 overflow-hidden flex flex-col">
-          <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
-            <img src="./assets/showcase-five-head-shadow.jpg" alt="Character Creation Studio multi-texture master sheet" loading="lazy" class="w-full h-full object-cover object-top" />
-          </div>
-          <div class="p-4">
-            <div class="text-xs font-mono text-purple-400 mb-1">CHARACTER IDENTITY LOCK</div>
-            <h3 class="text-sm font-bold text-white mb-1">High-Detail Material &amp; Silhouette Sheet</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">Consistent brass gears, lace collar, weathered leather, and complex multi-head silhouette preserved cleanly.</p>
-          </div>
-        </div>
-
-        <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 overflow-hidden flex flex-col">
-          <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
-            <img src="./assets/showcase-frog-traveler.jpg" alt="Neutral light studio character master turnaround" loading="lazy" class="w-full h-full object-cover object-top" />
-          </div>
-          <div class="p-4">
-            <div class="text-xs font-mono text-blue-400 mb-1">NEUTRAL STUDIO MASTER</div>
-            <h3 class="text-sm font-bold text-white mb-1">Flat Studio Anchor for Turnarounds</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">Uniform studio lighting on neutral backdrop eliminates shadow baking before generating 8-angle views.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Official Bundle Banner -->
-  <section class="max-w-6xl mx-auto px-6 pb-8">
-    <div class="rounded-2xl border border-blue-500/30 bg-gradient-to-br from-zinc-900/90 via-zinc-900/80 to-blue-950/40 p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
-      <div class="space-y-2 max-w-2xl">
-        <div class="inline-flex items-center space-x-2">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">OFFICIAL 4-IN-1 SUITE</span>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">SAVE 33% ($4.99 OFF)</span>
-        </div>
-        <h2 class="text-2xl md:text-3xl font-bold text-white">AI Game &amp; Visual Asset Studio Suite</h2>
-        <p class="text-sm text-zinc-400 leading-relaxed">
-          All 4 verified production skills in one lifetime unlock: Character Creation Studio ($5.00) + Nano Banana Video Visuals ($4.99) + Cinematic Shot Prompting ($3.99) + Game Universe Studio ($1.00).
-        </p>
-      </div>
-      <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end gap-3 shrink-0">
-        <div class="flex items-baseline space-x-2">
-          <span class="text-3xl font-extrabold text-white">$9.99</span>
-          <span class="text-sm text-zinc-500 line-through">$14.98</span>
-        </div>
-        <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_pages" target="_blank" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-all duration-200 flex items-center space-x-2 shadow-md">
-          <span>Unlock Complete Suite</span>
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills Product Bento Grid (2x2) -->
-  <section class="max-w-6xl mx-auto px-6 py-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-2">
+    </section>
+    
+    <section class="sec">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list"><div class="faq-item"><h3>Why do AI video generators warp faces or zoom flatly like a 2D photo?</h3><p>Words like 'cinematic', 'dynamic', and raw 'zoom in' give the model no 3D camera rig trajectory. Replacing raw zoom with a single physical rig motion ('slow steady dolly-in along the optical axis') plus horizon lock and end-frame settle prevents 2D scaling and warping.</p></div>
+<div class="faq-item"><h3>Does ShotGuard send my prompts to any server?</h3><p>No. Both this web studio and the ShotGuard browser extension run 100% locally in your browser using deterministic regex rules. Zero data leaves your device.</p></div>
+<div class="faq-item"><h3>Which AI video platforms are supported?</h3><p>ShotGuard works for Kling AI, Jimeng / Dreamina, Runway Gen-3/Gen-4, OpenAI Sora, Google Veo / Flow, Hailuo AI, Wan, PixVerse, and Pika.</p></div></div>
+    </section>
+    <section class="cta-strip">
       <div>
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Individual Skills &amp; Modular Workflows</h2>
-        <p class="text-zinc-400 text-sm mt-1">Start from $1.00 or save 33% ($4.99 off $14.98) with the complete 4-in-1 Studio Suite.</p>
+        <h2 style="font-size:20px;margin-bottom:6px;">Check prompts directly inside Kling, Runway, Sora, Veo & Jimeng</h2>
+        <p style="font-size:13.5px;color:var(--muted);">ShotGuard v1.3 runs 100% locally in Edge, Chrome, Firefox & Tampermonkey. Zero sign-up, zero tracking.</p>
       </div>
-      <a href="https://www.agensi.io/r/CREATOR980D20B?to=/creators/creator-980&utm_source=github_pages" target="_blank" class="text-xs font-medium text-blue-400 hover:text-blue-300 flex items-center space-x-1">
-        <span>Visit Verified Creator Storefront</span>
-        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-      </a>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-6">
-
-      <!-- Card 1: Character Creation Studio ($5.00) -->
-      <div class="rounded-2xl border border-purple-500/35 bg-zinc-900/60 p-6 flex flex-col justify-between hover:border-purple-400/70 transition-all duration-200 group">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center space-x-2.5">
-              <span class="p-2.5 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                <i data-lucide="user-check" class="w-5 h-5"></i>
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">8-ANGLE IDENTITY LOCK</span>
-            </div>
-            <div class="text-right">
-              <span class="text-2xl font-bold text-white">$5.00</span>
-            </div>
-          </div>
-          <h3 class="text-lg font-bold text-white group-hover:text-purple-300 transition mb-2">Character Creation Studio</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed mb-4">
-            Maintain 100% facial and costume identity across scenes and angles without training custom LoRAs. Outputs production handoff packs and 8-angle sheets.
-          </p>
-          <ul class="text-xs text-zinc-300 space-y-2 mb-6 border-t border-zinc-800/80 pt-4">
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-400"></i><span>8-Angle Orthographic Turnaround Sheets</span></li>
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-400"></i><span>Dynamic Facial Expression Matrix</span></li>
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-400"></i><span>HEX Color &amp; Silhouette Lock Anchors</span></li>
-          </ul>
-        </div>
-        <a href="https://www.agensi.io/r/CREATOR980D20B?to=/skills/character-creation-studio&utm_source=github_pages" target="_blank" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs text-center transition-all flex items-center justify-center space-x-2 shadow-sm">
-          <span>Get Skill ($5.00)</span>
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-        </a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="install.html" class="btn btn-primary">⚡ Install Free Extension v1.3</a>
+        <a href="camera-movements-library.html" class="btn">🎬 Browse 40+ Camera Prompts</a>
       </div>
-
-      <!-- Card 2: Game Universe Studio ($1.00 Starter) -->
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all duration-200 group">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center space-x-2.5">
-              <span class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <i data-lucide="gamepad-2" class="w-5 h-5"></i>
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">claude-skills v2.14.15</span>
-            </div>
-            <div class="text-right">
-              <span class="text-2xl font-bold text-white">$1.00</span>
-            </div>
-          </div>
-          <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition mb-2">Game Universe Studio</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed mb-4">
-            End-to-end game production pipeline unifying browser game manifests, Canvas/WebGL loops, locked characters, and 3D cutscene hooks.
-          </p>
-          <ul class="text-xs text-zinc-300 space-y-2 mb-6 border-t border-zinc-800/80 pt-4">
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span>Deterministic Manifest Validator</span></li>
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span>Zero-Dependency Browser Prototype Spec</span></li>
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span>Lowest-cost entry point ($1 Starter)</span></li>
-          </ul>
-        </div>
-        <a href="https://www.agensi.io/r/CREATOR980D20B?to=/skills/game-universe-studio&utm_source=github_pages" target="_blank" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-medium text-xs text-center transition-all flex items-center justify-center space-x-2 border border-zinc-700">
-          <span>Try Starter Skill ($1.00)</span>
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-
-      <!-- Card 3: Cinematic Shot Prompting ($3.99) -->
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col justify-between hover:border-blue-500/50 transition-all duration-200 group">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center space-x-2.5">
-              <span class="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                <i data-lucide="video" class="w-5 h-5"></i>
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/25">Upstream Merged (#1132)</span>
-            </div>
-            <div class="text-right">
-              <span class="text-2xl font-bold text-white">$3.99</span>
-            </div>
-          </div>
-          <h3 class="text-lg font-bold text-white group-hover:text-blue-400 transition mb-2">Cinematic Shot Prompting</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed mb-4">
-            Translates narrative intent into a formal 7-slot mechanical camera contract (Anchor, Mechanism, Velocity, Parallax, Landing) for Kling &amp; Runway Gen-3.
-          </p>
-          <ul class="text-xs text-zinc-300 space-y-2 mb-6 border-t border-zinc-800/80 pt-4">
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-400"></i><span>7-Slot Camera Motion Contract</span></li>
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-400"></i><span>Focal Length vs Dolly Separation</span></li>
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-400"></i><span>Rigid Horizon &amp; Parallax Locking</span></li>
-          </ul>
-        </div>
-        <a href="https://www.agensi.io/r/CREATOR980D20B?to=/skills/cinematic-shot-prompting&utm_source=github_pages" target="_blank" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs text-center transition-all flex items-center justify-center space-x-2 shadow-sm">
-          <span>Get Skill ($3.99)</span>
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-
-      <!-- Card 4: Nano Banana Video Visuals ($4.99) -->
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col justify-between hover:border-amber-500/50 transition-all duration-200 group">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-              <i data-lucide="sparkles" class="w-5 h-5"></i>
-            </span>
-            <div class="text-right">
-              <span class="text-2xl font-bold text-white">$4.99</span>
-            </div>
-          </div>
-          <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition mb-2">Nano Banana Video Visuals</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed mb-4">
-            High-converting visual prompt engineering suite for Shorts, Reels, and Nano Banana / Gemini workflows. Builds high-CTR covers and continuity packs.
-          </p>
-          <ul class="text-xs text-zinc-300 space-y-2 mb-6 border-t border-zinc-800/80 pt-4">
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i><span>High-CTR Video Cover Generator</span></li>
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i><span>3-Second Retention First Frames</span></li>
-            <li class="flex items-center space-x-2"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i><span>Script-to-Storyboard Visual Continuity</span></li>
-          </ul>
-        </div>
-        <a href="https://www.agensi.io/r/CREATOR980D20B?to=/skills/nano-banana-video-visuals&utm_source=github_pages" target="_blank" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-medium text-xs text-center transition-all flex items-center justify-center space-x-2 border border-zinc-700">
-          <span>Get Skill ($4.99)</span>
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Interactive Before/After Terminal Demonstration -->
-  <section class="max-w-4xl mx-auto px-6 py-12">
-    <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between pb-4 border-b border-zinc-800/80 mb-4">
-        <div class="flex items-center space-x-2">
-          <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
-          <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
-          <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-          <span class="text-xs font-mono text-zinc-500 ml-2">claude-code &mdash; 7-slot motion compiler (Before vs After)</span>
-        </div>
-        <span class="text-xs text-emerald-400 font-mono">Deterministic Contract</span>
-      </div>
-
-      <div class="space-y-4 text-xs font-mono">
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-red-950/20 border border-red-900/40">
-            <span class="text-red-400 font-semibold">&times; Raw Naive Prompt (High Drift Risk):</span>
-            <p class="text-zinc-400 mt-2 leading-relaxed">
-              "Cinematic cyberpunk samurai in rainy Tokyo, camera zooms in and moves around dramatically."
-            </p>
-            <p class="text-red-300/80 mt-2 text-[11px]">Result: Focal zoom morphs background neon signs into blurry blobs and distorts helmet visor.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-900/40">
-            <span class="text-emerald-400 font-semibold">&checkmark; Compiled 7-Slot Motion Contract:</span>
-            <p class="text-zinc-300 mt-2 leading-relaxed">
-              Fixed 35mm dolly push-in (0.5m/s), horizon locked lower-third, foreground rain high-parallax occlusion, settles tight close-up on visor slit (+15&deg; tilt).
-            </p>
-            <p class="text-emerald-300/80 mt-2 text-[11px]">Result: Rigid architectural depth, zero background melting, crisp character preservation.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Custom Production & Team Setup (No-Code / Done-For-You) -->
-  <section id="custom-service" class="max-w-6xl mx-auto px-6 pb-12 scroll-mt-24">
-    <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 md:p-8 shadow-xl">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-zinc-800/80">
-        <div>
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2">NO CODING REQUIRED · DONE-FOR-YOU</span>
-          <h2 class="text-2xl md:text-3xl font-bold text-white">Need Finished Turnarounds, Storyboards, or Team Setup?</h2>
-          <p class="text-sm text-zinc-400 mt-1">Don't want to install agent CLIs? Get ready-to-paste production handoff packs or live 1-on-1 studio onboarding.</p>
-        </div>
-        <button type="button" id="copy-brief-btn" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 text-xs font-semibold flex items-center space-x-1.5 shrink-0 transition">
-          <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span>Copy Project Brief Template</span>
-        </button>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-5 pt-6">
-        <div class="rounded-xl border border-zinc-800 bg-zinc-950/70 p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-mono text-blue-300 font-semibold">SELF-SERVE SUITE</span>
-              <span class="text-xl font-extrabold text-white">$9.99</span>
-            </div>
-            <h3 class="text-base font-bold text-white mb-2">4-in-1 Studio Skills Bundle</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed mb-4">Instant lifetime access to all 4 verified skills ($14.98 value, Save 33%) for Claude Code, Cursor, Codex &amp; Antigravity.</p>
-          </div>
-          <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_pages_service" target="_blank" class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold text-center transition">Unlock on Agensi ($9.99)</a>
-        </div>
-
-        <div class="rounded-xl border border-emerald-500/40 bg-emerald-950/10 p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-mono text-emerald-300 font-semibold">CUSTOM ASSET PACK</span>
-              <span class="text-xl font-extrabold text-white">$49 <span class="text-xs text-zinc-400 font-normal">/ ¥299</span></span>
-            </div>
-            <h3 class="text-base font-bold text-white mb-2">Character 8-Angle + Shot Pack</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed mb-4">Send 1 concept or reference image. Receive a locked master sheet, 8-angle turnaround, 9-expression grid &amp; 10 verified video shot prompts.</p>
-          </div>
-          <div class="space-y-2">
-            <a href="https://t.me/+njX2bY5GZJZlYmU0" target="_blank" class="block w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold text-center transition">Request via Telegram Group</a>
-            <div class="grid grid-cols-2 gap-2">
-              <a href="https://github.com/287523023qq-hue/ai-cinematic-skills/issues/new?title=Custom+Asset+Pack+%28%2449%29&body=Target+Tool%3A+%0AReference+Concept%3A+%0ATimeline%3A+" target="_blank" class="py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 text-[11px] font-medium text-center transition">GitHub Brief</a>
-              <a href="https://x.com/feifeifei12138_" target="_blank" class="py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 text-[11px] font-medium text-center transition">X Profile</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="rounded-xl border border-zinc-800 bg-zinc-950/70 p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-mono text-purple-300 font-semibold">STUDIO ONBOARDING</span>
-              <span class="text-xl font-extrabold text-white">$199 <span class="text-xs text-zinc-400 font-normal">/ ¥1,499</span></span>
-            </div>
-            <h3 class="text-base font-bold text-white mb-2">Team Workflow Deployment</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed mb-4">Full 5-skill installation inside your team's Cursor / Claude Code + custom world-lock bible + 60-min live debugging call.</p>
-          </div>
-          <a href="https://t.me/+njX2bY5GZJZlYmU0" target="_blank" class="w-full py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 text-xs font-semibold text-center transition">Message on Creator Telegram</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer CTA -->
-  <footer class="border-t border-zinc-800/80 py-12 text-center text-xs text-zinc-500">
-    <p class="mb-4">Standardized AI Agent Skills adhering to open <code>SKILL.md</code> format. Verified on Agensi.io by Guopeng (creator-980).</p>
-    <div class="flex flex-wrap justify-center gap-6">
-      <a href="https://www.agensi.io/r/CREATOR980D20B?to=/creators/creator-980&utm_source=github_pages" target="_blank" class="hover:text-zinc-300 transition">Verified Storefront</a>
-      <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=github_pages" target="_blank" class="hover:text-zinc-300 transition">$9.99 Bundle</a>
-      <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/latest" target="_blank" class="hover:text-zinc-300 transition">ShotGuard Extension</a>
-      <a href="./partner.html" class="hover:text-zinc-300 transition">Creator White-Label</a>
-      <a href="./privacy.html" class="hover:text-zinc-300 transition">Privacy Policy</a>
-      <a href="https://github.com/287523023qq-hue/ai-cinematic-skills" target="_blank" class="hover:text-zinc-300 transition">GitHub Repo</a>
-      <a href="https://t.me/+njX2bY5GZJZlYmU0" target="_blank" class="hover:text-zinc-300 transition">Agensi Telegram</a>
-      <a href="https://x.com/feifeifei12138_" target="_blank" class="hover:text-zinc-300 transition">X (@feifeifei12138_)</a>
+    </section>
+    <footer class="footer">
+    <div>© 2026 ShotGuard AI Video Prompt Studio · 100% Client-Side, Zero Tracking</div>
+    <div class="footer-links">
+      <a href="index.html">Prompt Fixer</a>
+      <a href="kling-prompt-checker.html">Kling Checker</a>
+      <a href="runway-camera-prompts.html">Runway Gen-4</a>
+      <a href="sora-veo-motion-guide.html">Sora & Veo 3</a>
+      <a href="jimeng-zh.html">即梦/可灵中文工具</a>
+      <a href="camera-movements-library.html">40+ Camera Moves</a>
+      <a href="character-consistency-generator.html">Character Lock</a>
+      <a href="install.html">Browser Extension</a>
+      <a href="privacy.html">Privacy Policy</a>
     </div>
   </footer>
-
-  <script>
-    lucide.createIcons();
-
-    (function () {
-      const PRIMARY_MECHANISM = [
-        /\bdolly(?:\s+(?:in|out|forward|back|left|right))?\b/i,
-        /\bpush(?:es|ing)?\s+in\b/i,
-        /\bpull(?:s|ing)?\s+(?:back|out|away)\b/i,
-        /\btruck(?:s|ing)?\s+(?:left|right|laterally)?\b/i,
-        /\btrack(?:s|ing)?\s+(?:alongside|behind|ahead|with|shot)?\b/i,
-        /\bpan(?:s|ning)?\s+(?:left|right|across)?\b/i,
-        /\btilt(?:s|ing)?\s+(?:up|down)?\b/i,
-        /\bpedestal\s+(?:up|down)\b/i,
-        /\bcrane\s+(?:up|down)\b/i,
-        /\borbit(?:s|ing)?\b/i,
-        /\barc\s+(?:around|left|right)\b/i,
-        /\brack\s+focus\b/i,
-        /\bstatic\s+(?:camera|shot|tripod|frame)\b/i,
-        /\blocked[- ]off\s+(?:camera|tripod|shot)\b/i,
-        /\bwhip\s+pan\b/i,
-        /推镜|拉镜|横移|摇镜|升降|环绕|固定机位|跟拍|甩镜/
-      ];
-      const PACE_CURVE = [
-        /\b(?:slow(?:ly)?|steady|steadily|smooth(?:ly)?|measured|gentle|gently|constant|gradual(?:ly)?|even(?:ly)?)\b/i,
-        /\b(?:decelerat(?:e|es|ing)|accelerat(?:e|es|ing)|ease(?:s)?\s+(?:in|out))\b/i,
-        /\b\d+(?:\.\d+)?\s*(?:m|meter|meters|ft|deg|degrees|%|s|sec|seconds)\b/i,
-        /缓慢|匀速|平稳|轻柔|减速|缓停/
-      ];
-      const FLUFF = [
-        /\bcinematic\b/ig,
-        /\bepic\b/ig,
-        /\bamazing\b/ig,
-        /\bstunning\b/ig,
-        /\bdynamic\b/ig,
-        /\bmovie[- ]?(?:like|quality|style)\b/ig,
-        /\bmasterpiece\b/ig,
-        /\bultra[- ]?realistic\b/ig,
-        /\b8k\b/ig,
-        /电影感|大片感|震撼|史诗级|高级感/g
-      ];
-      const ANCHOR = [
-        /\bkeep(?:ing)?\s+(?:the\s+)?(?:subject|character|face|eyes|product|horizon)\b/i,
-        /\bcentered\b/i,
-        /\block(?:ed)?\s+(?:horizon|focus|eye[- ]line|center|centerpiece)\b/i,
-        /\blevel\s+horizon\b/i,
-        /\bfrom\s+(?:wide|medium|close[- ]up|establishing|low[- ]angle|eye[- ]level|over[- ]the[- ]shoulder)\b/i,
-        /\bstart(?:s|ing)?\s+(?:on|at|with|from)\b/i,
-        /保持水平|视线锁定|主体居中|中景起幅|特写起幅|全景起幅/
-      ];
-      const SETTLE = [
-        /\bsettl(?:e|es|ing)\s+(?:into|on|to)\b/i,
-        /\bend(?:s|ing)?\s+(?:on|with|in|at)\b/i,
-        /\bcome(?:s)?\s+to\s+(?:a\s+)?rest\b/i,
-        /\bhold(?:s|ing)?\s+(?:steady|for)\b/i,
-        /\breveal(?:s|ing)?\b/i,
-        /\bterminat(?:e|es|ing)\b/i,
-        /\bland(?:s|ing)?\s+(?:on|at)\b/i,
-        /落幅|定格|停稳|揭示|收束/
-      ];
-
-      function matchAny(text, patterns) {
-        const hits = [];
-        for (const p of patterns) {
-          const flags = p.flags.includes("g") ? p.flags : p.flags + "g";
-          const rx = new RegExp(p.source, flags);
-          const m = text.match(rx);
-          if (m) hits.push(...m);
-        }
-        return hits;
-      }
-
-      function lintCameraPrompt(prompt) {
-        const cleaned = prompt.trim().replace(/\s+/g, " ");
-        if (!cleaned) {
-          return {
-            score: 0,
-            status: "FAIL",
-            findings: [{
-              code: "C00",
-              severity: "ERROR",
-              deduction: 100,
-              message: "Empty prompt supplied.",
-              fix: "Provide a concrete camera shot prompt describing start framing, movement, and subject lock."
-            }]
-          };
-        }
-
-        const findings = [];
-        let score = 100;
-
-        const mechHits = matchAny(cleaned, PRIMARY_MECHANISM);
-        if (!mechHits.length) {
-          findings.push({
-            code: "C01",
-            severity: "ERROR",
-            deduction: 30,
-            message: "No explicit physical camera mechanism found (e.g., dolly in, truck right, pan left, orbit, locked tripod).",
-            fix: "Start with an unambiguous mechanism token such as 'Slow dolly in' or 'Steady lateral truck left'."
-          });
-          score -= 30;
-        }
-
-        const hasZoom = /\bzoom(?:s|ing)?\s*(?:in|out)?\b|变焦/i.test(cleaned);
-        const hasDollyZoom = /\bdolly[- ]zoom\b|\bvertigo\b|希区柯克/i.test(cleaned);
-        if (hasZoom && !hasDollyZoom) {
-          const hasOpticalNote = /\boptical\s+zoom\b|\bfocal\s+length\b|\bstationary\s+tripod\b/i.test(cleaned);
-          if (!hasOpticalNote) {
-            findings.push({
-              code: "C02",
-              severity: "WARN",
-              deduction: 20,
-              message: "Raw 'zoom' without optical/focal clarification often triggers flat 2D digital scaling instead of parallax movement.",
-              fix: "Use 'dolly in / push in' for real 3D approach, or write 'smooth optical zoom on a locked tripod' if changing focal length only."
-            });
-            score -= 20;
-          }
-        }
-
-        const axisGroups = {
-          dolly_depth: /\bdolly\b|\bpush(?:es|ing)?\s+in\b|\bpull(?:s|ing)?\s+(?:back|out)\b|推镜|拉镜/i.test(cleaned),
-          pan_yaw: /\bpan(?:s|ning)?\b|摇镜/i.test(cleaned),
-          tilt_pitch: /\btilt(?:s|ing)?\b/i.test(cleaned),
-          orbit_arc: /\borbit(?:s|ing)?\b|\barc\b|环绕/i.test(cleaned),
-          truck_lateral: /\btruck(?:s|ing)?\b|横移/i.test(cleaned),
-          pedestal_elev: /\bpedestal\b|\bcrane\b|升降/i.test(cleaned)
-        };
-        const activeAxes = Object.keys(axisGroups).filter((k) => axisGroups[k]);
-        if (hasZoom && axisGroups.dolly_depth && !hasDollyZoom) {
-          findings.push({
-            code: "C03",
-            severity: "ERROR",
-            deduction: 25,
-            message: "Unlabeled Dolly + Zoom collision: mixing camera translation and zoom without 'dolly zoom (vertigo)' causes background rubber-banding.",
-            fix: "Remove 'zoom' if pushing the camera physically, or label the shot explicitly as a 'dolly-zoom vertigo effect with subject scale locked'."
-          });
-          score -= 25;
-        } else if (activeAxes.length >= 3) {
-          findings.push({
-            code: "C03",
-            severity: "WARN",
-            deduction: 20,
-            message: "Competing multi-axis movements detected (" + activeAxes.join(", ") + "). Single 5s AI clips frequently warp architecture with 3+ axes.",
-            fix: "Reduce to 1 primary camera mechanism + at most 1 subtle compensating axis, or split into Start/End keyframes."
-          });
-          score -= 20;
-        }
-
-        const fluffHits = matchAny(cleaned, FLUFF);
-        const paceHits = matchAny(cleaned, PACE_CURVE);
-        if (fluffHits.length && !paceHits.length) {
-          const uniq = Array.from(new Set(fluffHits)).sort().join(", ");
-          findings.push({
-            code: "C04",
-            severity: "WARN",
-            deduction: 15,
-            message: "Qualitative fluff (" + uniq + ") found without measurable speed/pacing constraints.",
-            fix: "Replace mood fluff with concrete motion speed and curve (e.g., 'at a steady measured pace, easing gently at the end')."
-          });
-          score -= 15;
-        } else if (!paceHits.length && mechHits.length && !/\bstatic\b|\blocked\b/i.test(cleaned)) {
-          findings.push({
-            code: "C04",
-            severity: "INFO",
-            deduction: 10,
-            message: "Camera speed curve is unspecified (generator defaults to erratic mid-clip acceleration).",
-            fix: "Add speed phrasing like 'slow, constant speed' or 'rapid whip transitioning to a hold'."
-          });
-          score -= 10;
-        }
-
-        if (!matchAny(cleaned, ANCHOR).length) {
-          findings.push({
-            code: "C05",
-            severity: "WARN",
-            deduction: 15,
-            message: "Missing start framing or subject/horizon lock constraint.",
-            fix: "State start shot size and lock target (e.g., 'starting from a medium wide shot, keeping horizon level and protagonist centered')."
-          });
-          score -= 15;
-        }
-
-        if (!matchAny(cleaned, SETTLE).length) {
-          findings.push({
-            code: "C06",
-            severity: "INFO",
-            deduction: 10,
-            message: "No explicit end-frame settle state specified.",
-            fix: "Append termination state (e.g., 'settling smoothly into an eye-level close-up and holding steady')."
-          });
-          score -= 10;
-        }
-
-        const bounded = Math.max(0, Math.min(100, score));
-        const status = bounded >= 85 ? "PASS" : (bounded >= 60 ? "WARN" : "HIGH_RISK");
-        return { score: bounded, status: status, findings: findings };
-      }
-
-      const PRESETS = {
-        broken: "A cinematic dynamic shot of a car driving fast, zoom in, epic lighting, 4k.",
-        collision: "Slow dolly in while zooming in, panning left and tilting up across a medieval plaza.",
-        pass: "Starting from a medium wide shot tracking alongside a fast-moving sports car, perform a slow steady dolly in toward the driver window at a measured pace, keeping horizon level and car framed center-left, easing gently to a tight close-up and holding steady.",
-        zh: "中景起幅保持水平并主体居中，缓慢匀速推镜靠近街头拉面师父，最后落幅定格在蒸汽腾起的特写镜头。"
-      };
-
-      const inputEl = document.getElementById("qc-input");
-      const scoreEl = document.getElementById("qc-score");
-      const statusEl = document.getElementById("qc-status");
-      const summaryEl = document.getElementById("qc-summary");
-      const findingsEl = document.getElementById("qc-findings");
-      const rewriteTextEl = document.getElementById("qc-rewrite-text");
-      const rewriteBadgeEl = document.getElementById("qc-rewrite-badge");
-      const copyBtnEl = document.getElementById("qc-copy-btn");
-      const copyBriefBtnEl = document.getElementById("copy-brief-btn");
-
-      function autoFixPrompt(raw, res) {
-        const cleaned = raw.trim().replace(/\s+/g, " ");
-        if (!cleaned) {
-          return "Starting from a medium wide shot, keeping horizon level and subject centered, slow steady dolly in at a measured pace, easing smoothly into an eye-level close-up and holding steady.";
-        }
-        if (!res.findings.length) {
-          return cleaned;
-        }
-
-        const isZh = /[\u4e00-\u9fff]/.test(cleaned) && !/[a-zA-Z]{4,}/.test(cleaned.replace(/kling|runway|sora|veo|4k|8k/ig, ""));
-        let out = cleaned;
-
-        // 1. Strip vague qualitative fluff tokens
-        for (const p of FLUFF) {
-          out = out.replace(p, "");
-        }
-        out = out
-          .replace(/\b4k\b/ig, "")
-          .replace(/\s*,\s*,+/g, ",")
-          .replace(/，\s*，+/g, "，")
-          .replace(/\s{2,}/g, " ")
-          .replace(/^[,\s，、.。]+|[,\s，、]+$/g, "");
-
-        // 2. Resolve Dolly + Zoom collision & raw zoom traps
-        const hasDollyZoom = /\bdolly[- ]zoom\b|\bvertigo\b|希区柯克/i.test(out);
-        if (!hasDollyZoom && /\bzoom(?:s|ing)?\s*(?:in|out)?\b|变焦/i.test(out)) {
-          if (/\bdolly\b|\bpush(?:es|ing)?\s+in\b|\bpull(?:s|ing)?\s+(?:back|out)\b|推镜|拉镜/i.test(out)) {
-            out = out
-              .replace(/,?\s*(?:while\s+)?zoom(?:s|ing)?\s*(?:in|out)?/ig, "")
-              .replace(/，?\s*(?:同时)?变焦(?:放大|缩小)?/g, "");
-          } else {
-            out = out
-              .replace(/\bzoom(?:s|ing)?\s+in\b/ig, "slow steady dolly in at a measured pace")
-              .replace(/\bzoom(?:s|ing)?\s+out\b/ig, "slow steady pull back at a measured pace")
-              .replace(/\bzoom(?:s|ing)?\b/ig, "slow steady dolly in at a measured pace")
-              .replace(/变焦/g, "缓慢匀速推镜");
-          }
-        }
-
-        // 3. Guard against 3+ competing camera axes (keep primary mechanism clean)
-        out = out
-          .replace(/,?\s*(?:and\s+)?tilting\s+(?:up|down)\b/ig, "")
-          .replace(/,?\s*(?:and\s+)?pedestal\s+(?:up|down)\b/ig, "")
-          .replace(/\s*,\s*\./g, ".")
-          .replace(/^[,\s，]+|[,\s，]+$/g, "");
-
-        // 4. Add primary mechanism if still missing
-        if (!matchAny(out, PRIMARY_MECHANISM).length) {
-          out = isZh
-            ? ("缓慢匀速推镜，沿主体正前方推进，" + out)
-            : ("Slow steady dolly in at a measured pace on " + out.charAt(0).toLowerCase() + out.slice(1));
-        }
-
-        // 5. Add speed/pace curve if still missing
-        if (!matchAny(out, PACE_CURVE).length && !/\bstatic\b|\blocked\b/i.test(out)) {
-          out = isZh ? (out.replace(/[，,]+$/, "") + "，保持匀速平滑移动") : (out.replace(/[.,]+$/, "") + " at a steady measured pace");
-        }
-
-        // 6. Add start framing / horizon anchor if missing
-        if (!matchAny(out, ANCHOR).length) {
-          out = isZh
-            ? ("中景起幅保持水平并主体居中，" + out)
-            : ("Starting from a medium wide shot, keeping horizon level and subject centered, " + out.charAt(0).toLowerCase() + out.slice(1));
-        }
-
-        // 7. Add terminal settle hold if missing
-        if (!matchAny(out, SETTLE).length) {
-          out = out.replace(/[.,，。]+$/, "") + (isZh ? "，最终平稳减速并落幅定格停稳。" : ", easing gently into an eye-level close-up and holding steady.");
-        }
-
-        return out
-          .replace(/\s*,\s*,+/g, ",")
-          .replace(/，\s*，+/g, "，")
-          .replace(/,\s*\./g, ".")
-          .replace(/\s{2,}/g, " ")
-          .trim();
-      }
-
-      function renderResult() {
-        const res = lintCameraPrompt(inputEl.value);
-        scoreEl.textContent = res.score + "/100";
-        statusEl.textContent = res.status;
-
-        if (res.status === "PASS") {
-          scoreEl.className = "text-3xl font-extrabold font-mono text-emerald-400";
-          statusEl.className = "px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
-        } else if (res.status === "WARN") {
-          scoreEl.className = "text-3xl font-extrabold font-mono text-amber-400";
-          statusEl.className = "px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30";
-        } else {
-          scoreEl.className = "text-3xl font-extrabold font-mono text-red-400";
-          statusEl.className = "px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-red-500/15 text-red-300 border border-red-500/30";
-        }
-
-        summaryEl.textContent = res.findings.length
-          ? res.findings.length + (res.findings.length === 1 ? " finding flagged" : " findings flagged")
-          : "All 6 rules clean";
-
-        // Update Instant Safe Rewrite preview on every render
-        const fixedText = autoFixPrompt(inputEl.value, res);
-        const fixedCheck = lintCameraPrompt(fixedText);
-        rewriteTextEl.textContent = fixedText;
-        rewriteBadgeEl.textContent = fixedCheck.score + "/100 " + fixedCheck.status;
-
-        findingsEl.replaceChildren();
-        if (!res.findings.length) {
-          const okCard = document.createElement("div");
-          okCard.className = "p-3.5 rounded-lg bg-emerald-950/30 border border-emerald-800/50 text-emerald-200";
-          okCard.textContent = "All 6 physical camera & framing checks (C01–C06) passed cleanly. Safe to spend generation credits.";
-          findingsEl.appendChild(okCard);
-          return;
-        }
-
-        for (const f of res.findings) {
-          const card = document.createElement("div");
-          const isErr = f.severity === "ERROR";
-          const isWarn = f.severity === "WARN";
-          card.className = "p-3 rounded-lg border " + (isErr
-            ? "bg-red-950/25 border-red-900/50"
-            : isWarn
-              ? "bg-amber-950/20 border-amber-900/40"
-              : "bg-zinc-900/70 border-zinc-800");
-
-          const head = document.createElement("div");
-          head.className = "flex items-center justify-between font-mono mb-1";
-
-          const badge = document.createElement("span");
-          badge.className = "font-semibold " + (isErr ? "text-red-300" : isWarn ? "text-amber-300" : "text-blue-300");
-          badge.textContent = f.code + " · " + f.severity;
-
-          const pen = document.createElement("span");
-          pen.className = "text-zinc-400";
-          pen.textContent = "-" + f.deduction + " pts";
-
-          head.appendChild(badge);
-          head.appendChild(pen);
-
-          const msg = document.createElement("p");
-          msg.className = "text-zinc-300 leading-relaxed";
-          msg.textContent = f.message;
-
-          const fix = document.createElement("p");
-          fix.className = "text-emerald-300/90 mt-1 text-[11px]";
-          fix.textContent = "Fix: " + f.fix;
-
-          card.appendChild(head);
-          card.appendChild(msg);
-          card.appendChild(fix);
-          findingsEl.appendChild(card);
-        }
-      }
-
-      copyBtnEl.addEventListener("click", function () {
-        if (!rewriteTextEl.textContent) return;
-        navigator.clipboard?.writeText(rewriteTextEl.textContent).then(function () {
-          const orig = copyBtnEl.innerHTML;
-          copyBtnEl.textContent = "Copied!";
-          setTimeout(function () { copyBtnEl.innerHTML = orig; lucide.createIcons(); }, 1500);
-        });
-      });
-
-      copyBriefBtnEl?.addEventListener("click", function () {
-        const brief = [
-          "Project Type: [Character 8-Angle Pack $49 / Studio Workflow Setup $199]",
-          "Target Tool: [Kling / Runway Gen-4 / Veo / Sora / Midjourney / GPT Image]",
-          "Reference Image or Idea: [Paste URL or 2-sentence description]",
-          "Deadline / Notes: [Your timeline]"
-        ].join("\n");
-        navigator.clipboard?.writeText(brief).then(function () {
-          const orig = copyBriefBtnEl.innerHTML;
-          copyBriefBtnEl.textContent = "Brief Copied — DM @feifeifei12138_";
-          setTimeout(function () { copyBriefBtnEl.innerHTML = orig; lucide.createIcons(); }, 2200);
-        });
-      });
-
-      inputEl.addEventListener("input", renderResult);
-      for (const btn of document.querySelectorAll(".qc-preset")) {
-        btn.addEventListener("click", function () {
-          const key = btn.getAttribute("data-preset");
-          if (PRESETS[key]) {
-            inputEl.value = PRESETS[key];
-            renderResult();
-          }
-        });
-      }
-      renderResult();
-    })();
-  </script>
+  </main>
+  <script src="assets/shotguard-web.js"></script>
+  <script>ShotGuardWeb.mountWidget({lang:""});</script>
 </body>
 </html>

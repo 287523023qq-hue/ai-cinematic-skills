@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sora & Veo 3 Camera Motion Prompt Generator & Physics Checker | ShotGuard</title>
+  <meta name="description" content="Free camera prompt checker and motion contract compiler for OpenAI Sora and Google Veo 3. Prevent mid-clip speed spikes, beat cramming, and horizon drift." />
+  <meta name="keywords" content="sora camera prompts, veo 3 camera motion prompts, google veo prompt guide, ai video physics linter" />
+  <link rel="canonical" href="https://287523023qq-hue.github.io/ai-cinematic-skills/sora-veo-motion-guide.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sora & Veo 3 Camera Motion Prompt Generator & Physics Checker | ShotGuard" />
+  <meta property="og:description" content="Free camera prompt checker and motion contract compiler for OpenAI Sora and Google Veo 3. Prevent mid-clip speed spikes, beat cramming, and horizon drift." />
+  <meta property="og:url" content="https://287523023qq-hue.github.io/ai-cinematic-skills/sora-veo-motion-guide.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sora & Veo 3 Camera Motion Prompt Generator & Physics Checker | ShotGuard" />
+  <meta name="twitter:description" content="Free camera prompt checker and motion contract compiler for OpenAI Sora and Google Veo 3. Prevent mid-clip speed spikes, beat cramming, and horizon drift." />
+  <link rel="stylesheet" href="assets/studio.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sora & Veo 3 Camera Motion Prompt Generator & Physics Checker | ShotGuard", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web, Chrome, Microsoft Edge, Firefox", "url": "https://287523023qq-hue.github.io/ai-cinematic-skills/sora-veo-motion-guide.html", "description": "Free camera prompt checker and motion contract compiler for OpenAI Sora and Google Veo 3. Prevent mid-clip speed spikes, beat cramming, and horizon drift.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do Sora and Veo shots break when I describe 3 sequential actions?", "acceptedAnswer": {"@type": "Answer", "text": "Packing 'first X, then Y, finally Z' into a 5-second clip forces unnatural fast-forwarding and morphing. Keep 1 clear beat per shot and stitch multi-beat stories across cuts."}}, {"@type": "Question", "name": "When should I use start/end keyframes instead of longer text?", "acceptedAnswer": {"@type": "Answer", "text": "For extreme scale jumps, passing through doorways/windows, or whip-pans to a new subject, provide start and end keyframes rather than writing longer text."}}]}</script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand"><span class="brand-mark">SG</span><span>ShotGuard Studio</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="">Prompt Fixer</a>
+        <a href="kling-prompt-checker.html" class="">Kling</a>
+        <a href="runway-camera-prompts.html" class="">Runway</a>
+        <a href="sora-veo-motion-guide.html" class="active">Sora & Veo</a>
+        <a href="jimeng-zh.html" class="">即梦/可灵中文版</a>
+        <a href="camera-movements-library.html" class="">40+ Movements</a>
+        <a href="character-consistency-generator.html" class="">Character Lock</a>
+        <a href="install.html" class="nav-cta">Install Extension</a>
+      </div>
+    </div>
+  </nav>
+  <main class="wrap">
+    
+    <header class="hero">
+      <div class="kicker">🌐 OpenAI Sora &amp; Google Veo 3 Camera Physics</div>
+      <h1>Sora &amp; Veo 3 Camera Motion Prompt Generator &amp; Checker</h1>
+      <p>Keep long-take physics coherent in Sora and Google Veo 3. Catch contradictory rig verbs, missing speed curves, and multi-beat prompt cramming before rendering.</p>
+    </header>
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>1. Paste Your AI Video Prompt (5ms Local Linter)</span>
+          <label style="font-size:12px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:6px;">
+            <input type="checkbox" id="sg-i2v" checked /> Image-to-Video Lock
+          </label>
+        </div>
+        <div class="demo-row"><button type="button" class="chip" data-demo="Epic sweeping drone shot zooming into a bustling cyberpunk alley, then panning left, then rising up to the sky, 8k cinematic.">Sora Over-Packed Beats</button>
+<button type="button" class="chip" data-demo="Wild camera following a hiker in misty mountains, amazing stunning dynamic lighting, zoom out.">Veo 3 Handheld Drift</button>
+<button type="button" class="chip" data-demo="Starting eye-level medium on the traveler, camera rises smoothly along a continuous crane arc over 5 seconds while tilting gradually downward into a high-angle wide overview of the valley; rigid terrain continuity, easing cleanly to rest.">Veo 3 Clean Crane Reveal</button></div>
+        <textarea id="sg-input">Epic sweeping drone shot zooming into a bustling cyberpunk alley, then panning left, then rising up to the sky, 8k cinematic.</textarea>
+        <div class="fix-out">
+          <div class="fix-out-head">
+            <strong style="font-size:13px;color:#6ee7b7;">⚡ 1-Click Safe Camera Rewrite</strong>
+            <span id="sg-delta" class="badge b-PASS">100/100</span>
+            <button type="button" id="sg-copy" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">📋 Copy Safe Prompt</button>
+          </div>
+          <div id="sg-fixed" class="fix-pre"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>2. 10-Point Camera Physics Audit (C01–C10)</span></div>
+        <div class="score-box">
+          <div id="sg-score" class="score-big">--</div>
+          <div>
+            <span id="sg-badge" class="badge b-WARN">CHECKING</span>
+            <p id="sg-desc" style="font-size:13px;color:var(--muted);"></p>
+          </div>
+        </div>
+        <div id="sg-findings" class="findings"></div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>High-Stability Prompts for Sora &amp; Veo 3</h2>
+      <div class="cards-2">
+        <div class="item-card"><h3>High-Altitude Ridge Reveal</h3><div class="code-snippet">Frame opens occluded by dark foreground mountain ridge; drone executes a steady straight vertical rise over 5 seconds clearing the edge to unveil sweeping sunlit valley panorama; strict level horizon, zero wobble, settling steadily.</div></div>
+        <div class="item-card"><h3>Backward Lead Tracking</h3><div class="code-snippet">Facing approaching subject at eye level, camera dollys smoothly backward matching walking pace to maintain constant medium framing for 5 seconds; locked horizon, continuous passing streetscape without flicker, easing gently to stop.</div></div>
+      </div>
+    </section>
+    
+    <section class="sec">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list"><div class="faq-item"><h3>Why do Sora and Veo shots break when I describe 3 sequential actions?</h3><p>Packing 'first X, then Y, finally Z' into a 5-second clip forces unnatural fast-forwarding and morphing. Keep 1 clear beat per shot and stitch multi-beat stories across cuts.</p></div>
+<div class="faq-item"><h3>When should I use start/end keyframes instead of longer text?</h3><p>For extreme scale jumps, passing through doorways/windows, or whip-pans to a new subject, provide start and end keyframes rather than writing longer text.</p></div></div>
+    </section>
+    <section class="cta-strip">
+      <div>
+        <h2 style="font-size:20px;margin-bottom:6px;">Check prompts directly inside Kling, Runway, Sora, Veo & Jimeng</h2>
+        <p style="font-size:13.5px;color:var(--muted);">ShotGuard v1.3 runs 100% locally in Edge, Chrome, Firefox & Tampermonkey. Zero sign-up, zero tracking.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="install.html" class="btn btn-primary">⚡ Install Free Extension v1.3</a>
+        <a href="camera-movements-library.html" class="btn">🎬 Browse 40+ Camera Prompts</a>
+      </div>
+    </section>
+    <footer class="footer">
+    <div>© 2026 ShotGuard AI Video Prompt Studio · 100% Client-Side, Zero Tracking</div>
+    <div class="footer-links">
+      <a href="index.html">Prompt Fixer</a>
+      <a href="kling-prompt-checker.html">Kling Checker</a>
+      <a href="runway-camera-prompts.html">Runway Gen-4</a>
+      <a href="sora-veo-motion-guide.html">Sora & Veo 3</a>
+      <a href="jimeng-zh.html">即梦/可灵中文工具</a>
+      <a href="camera-movements-library.html">40+ Camera Moves</a>
+      <a href="character-consistency-generator.html">Character Lock</a>
+      <a href="install.html">Browser Extension</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+  </main>
+  <script src="assets/shotguard-web.js"></script>
+  <script>ShotGuardWeb.mountWidget({lang:"en"});</script>
+</body>
+</html>

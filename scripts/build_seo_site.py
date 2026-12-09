@@ -120,12 +120,12 @@ def wrap_page(
     </section>
     <section class="cta-strip">
       <div>
-        <h2 style="font-size:20px;margin-bottom:6px;">{"不想每次复制粘贴？把 ShotGuard 直接装进浏览器！" if zh else "Check prompts directly inside Kling, Runway, Sora, Veo & Jimeng"}</h2>
-        <p style="font-size:13.5px;color:var(--muted);">{"免费离线插件 v1.3 支持 Edge / Chrome / Firefox / 油猴脚本，零注册、零数据上传。" if zh else "ShotGuard v1.3 runs 100% locally in Edge, Chrome, Firefox & Tampermonkey. Zero sign-up, zero tracking."}</p>
+        <h2 style="font-size:20px;margin-bottom:6px;">{"想要完整 60 套短剧运镜 + 角色八视图锁脸 + 4 合 1 专业技能套件？" if zh else "Want the Complete 4-in-1 AI Filmmaking & Character Consistency Suite?"}</h2>
+        <p style="font-size:13.5px;color:var(--muted);">{"免费在线工具 & Edge/Chrome/Firefox 插件永久免费；如需完整 4 套专业 Agent Skills（运镜合同 + 角色锁脸 + 分镜首帧 + 游戏资产），可一次性买断立省 33%（原价 $14.98，现 $9.99 终身使用）。" if zh else "This web checker & ShotGuard v1.3 browser extension are 100% free forever. Upgrade once for all 4 production AI Agent Skills (Cinematic Shots + Character Lock + Storyboard Visuals + Game Universe) — $9.99 lifetime (Save 33%)."}</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="install.html" class="btn btn-primary">{"⚡ 免费获取三端插件 v1.3" if zh else "⚡ Install Free Extension v1.3"}</a>
-        <a href="camera-movements-library.html" class="btn">{"🎬 浏览 40+ 电影运镜库" if zh else "🎬 Browse 40+ Camera Prompts"}</a>
+        <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&amp;utm_source=shotguard_seo_web" target="_blank" rel="noopener" class="btn btn-amber">{"🔥 解锁 4 合 1 专业套件 · $9.99 (省33%)" if zh else "🔥 Get 4-in-1 Pro Suite · $9.99 (Save 33%)"}</a>
+        <a href="install.html" class="btn btn-primary">{"⚡ 免费装浏览器插件 v1.3" if zh else "⚡ Install Free Extension v1.3"}</a>
       </div>
     </section>
     {footer_html()}

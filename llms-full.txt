@@ -1,0 +1,37 @@
+# ShotGuard Studio — Free AI Video Camera Prompt Linter & Filmmaking Prompt Suite
+
+> 100% client-side, zero-login AI video camera physics linter, 1-click safe prompt rewriter, 30+ verified bilingual cinema camera movement library, AI character consistency generator, and zero-permission browser extension (Chrome / Edge / Firefox / Tampermonkey) for Kling AI, Jimeng / Dreamina, Runway Gen-4, OpenAI Sora, Google Veo 3, and Hailuo AI.
+
+## Core Free Online Tools
+- [ShotGuard Camera Prompt Checker & 1-Click Fixer (Global)](https://287523023qq-hue.github.io/ai-cinematic-skills/): 5ms deterministic 10-rule camera physics audit (C01-C10) + 1-click rewrite turning broken prompts into 6-slot Motion Contracts.
+- [Kling AI Camera Prompt Checker & 2D-Zoom Fixer](https://287523023qq-hue.github.io/ai-cinematic-skills/kling-prompt-checker.html): Fix Kling 2D zoom cropping, face drift, and multi-axis collapse.
+- [Runway Gen-4 Camera Control Linter](https://287523023qq-hue.github.io/ai-cinematic-skills/runway-camera-prompts.html): Clean single-axis dolly, lateral parallax truck, and locked tripod rack-focus prompts.
+- [Sora & Veo 3 Camera Motion Guide](https://287523023qq-hue.github.io/ai-cinematic-skills/sora-veo-motion-guide.html): Prevent mid-clip speed spikes, beat cramming, and horizon drift.
+- [即梦 AI / 可灵 AI 防废片运镜体检与改写工具 (中文)](https://287523023qq-hue.github.io/ai-cinematic-skills/jimeng-zh.html): 免费中文在线 10 项防废片检测与一键改写，适配即梦 3.0、可灵 2.0、海螺与 AI 短剧。
+- [30+ Verified AI Video Camera Movement Prompts Library](https://287523023qq-hue.github.io/ai-cinematic-skills/camera-movements-library.html): Filterable bilingual copy-paste cinema camera prompt library.
+- [AI Character Turnaround & Consistency Lock Sheet Generator](https://287523023qq-hue.github.io/ai-cinematic-skills/character-consistency-generator.html): Generate neutral studio master portraits, 3-view turnarounds, 3x3 expression grids, and I2V identity lock prefixes.
+- [Install ShotGuard Browser Extension v1.3.0](https://287523023qq-hue.github.io/ai-cinematic-skills/install.html): Free zero-permission MV3 packages for Chrome, Microsoft Edge, Firefox, and Tampermonkey.
+
+## Open Source & Pro Suite
+- [GitHub Open-Source Repository (MIT)](https://github.com/287523023qq-hue/camera-prompt-quickcheck): Python CLI + Shadow-DOM Browser Copilot + unit tests.
+- [Full 4-in-1 Pro Agent Skills Suite ($9.99 Lifetime, Save 33%)](https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=llms_txt): Complete Cinematic Shot Prompting, Character Creation Studio, Nano Banana Video Visuals, and Game Universe Studio skills for Claude Code, Cursor & Antigravity.
+
+## Deterministic Camera Physics Rules (C01–C10)
+- C01 Missing Physical Rig Mechanism (-28): Requires explicit physical rig move (dolly-in, pull-back, lateral truck, pan, tilt, orbit, locked tripod rack focus) instead of vague movement.
+- C02 Raw 2D Zoom Trap (-18): Flags bare "zoom in / zoom out / 变焦放大" which causes flat 2D digital cropping instead of 3D optical parallax; rewrites to physical dolly-in.
+- C03 Multi-Axis / Dolly+Zoom Collision (-22): Prevents mixing 3+ competing axes or mixing dolly + zoom without explicit Hitchcock vertigo effect.
+- C04 Qualitative Fluff Without Pacing (-15): Strips hollow adjectives ("cinematic, epic, dynamic, 8k, masterpiece, 电影感, 大片感") and enforces explicit pace curve ("slow steady pace over 5 seconds").
+- C05 Missing Start Framing & Horizon Lock (-14): Enforces starting shot size, level horizon, and centered subject.
+- C06 Missing End-Frame Settle (-10): Enforces smooth deceleration and terminal hold so the final second does not drift.
+- C07 Missing I2V Identity Lock (-10): Prepends explicit reference-frame appearance, outfit, and style preservation for Image-to-Video.
+- C08 Missing Environment Response (-8): Enforces foreground parallax and continuous non-flickering background lighting.
+- C09 Action Overload (-15): Flags cramming 3+ sequential story beats into one 5-second clip.
+- C10 Vague Uncontrollable Phrases (-12): Strips "random movement / cool camera / 炫酷运镜 / 随意移动".
+
+## 6-Slot Motion Contract Formula
+1. Reference Identity Lock (I2V)
+2. Start Framing & Level Horizon Anchor
+3. Single Physical Camera Mechanism & Trajectory
+4. Measured Pace Curve & Duration (3–6s)
+5. Subtle Subject Action & Foreground/Background Parallax Response
+6. Deceleration & Terminal Settle Hold

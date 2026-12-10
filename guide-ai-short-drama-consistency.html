@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>即梦 / 可灵 AI 短剧角色不换脸与运镜防废片实操指南 | ShotGuard</title>
+  <meta name="description" content="解决即梦AI、可灵Kling做AI短剧和漫剧时的角色换脸、服装漂移与运镜撕裂问题。完整四步三视图锁脸法 + 6槽位物理运镜公式 + 免费5ms在线改写工具。" />
+  <meta name="keywords" content="即梦AI角色一致性, 可灵AI运镜防崩, AI短剧不换脸教程, AI漫剧三视图提示词, 可灵图生视频防废片" />
+  <link rel="canonical" href="https://287523023qq-hue.github.io/ai-cinematic-skills/guide-ai-short-drama-consistency.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="即梦 / 可灵 AI 短剧角色不换脸与运镜防废片实操指南 | ShotGuard" />
+  <meta property="og:description" content="解决即梦AI、可灵Kling做AI短剧和漫剧时的角色换脸、服装漂移与运镜撕裂问题。完整四步三视图锁脸法 + 6槽位物理运镜公式 + 免费5ms在线改写工具。" />
+  <meta property="og:url" content="https://287523023qq-hue.github.io/ai-cinematic-skills/guide-ai-short-drama-consistency.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="即梦 / 可灵 AI 短剧角色不换脸与运镜防废片实操指南 | ShotGuard" />
+  <meta name="twitter:description" content="解决即梦AI、可灵Kling做AI短剧和漫剧时的角色换脸、服装漂移与运镜撕裂问题。完整四步三视图锁脸法 + 6槽位物理运镜公式 + 免费5ms在线改写工具。" />
+  <link rel="stylesheet" href="assets/studio.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "即梦 / 可灵 AI 短剧角色不换脸与运镜防废片实操指南 | ShotGuard", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web, Chrome, Microsoft Edge, Firefox", "url": "https://287523023qq-hue.github.io/ai-cinematic-skills/guide-ai-short-drama-consistency.html", "description": "解决即梦AI、可灵Kling做AI短剧和漫剧时的角色换脸、服装漂移与运镜撕裂问题。完整四步三视图锁脸法 + 6槽位物理运镜公式 + 免费5ms在线改写工具。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么我在即梦/可灵里写了“电影感、8K、炫酷运镜”反而更容易出废片？", "acceptedAnswer": {"@type": "Answer", "text": "“电影感/炫酷运镜”不含任何物理轨迹指令，扩散模型只能随机猜测机位轨迹，极易产生晃动、2D 扁平缩放和面部融化。换成具体的“中景起幅、沿光轴缓慢匀速推进5秒、末段停稳”后稳片率会大幅提升。"}}, {"@type": "Question", "name": "这套工具和浏览器插件收费吗？", "acceptedAnswer": {"@type": "Answer", "text": "网页版体检改写器、30+运镜词库、角色锁脸生成器、MCP Server 以及 Chrome/Edge/Firefox 浏览器插件全部 100% 免费离线运行；如需完整 4 合 1 专业 Agent Skills 套件可按需选配。"}}]}</script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand"><span class="brand-mark">SG</span><span>ShotGuard Studio</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="">首页工具</a>
+        <a href="kling-prompt-checker.html" class="">Kling</a>
+        <a href="runway-camera-prompts.html" class="">Runway</a>
+        <a href="hailuo-wan-prompt-checker.html" class="">Hailuo & Wan</a>
+        <a href="jimeng-zh.html" class="">即梦/可灵中文版</a>
+        <a href="camera-movements-library.html" class="">30+ 运镜词库</a>
+        <a href="character-consistency-generator.html" class="">角色锁脸</a>
+        <a href="mcp-server.html" class="">MCP Server</a>
+        <a href="install.html" class="nav-cta">免费装插件 v1.4</a>
+      </div>
+    </div>
+  </nav>
+  <main class="wrap">
+    
+    <header class="hero">
+      <div class="kicker">🎬 中文 AI 短剧 / 漫剧实战手册 · 零换脸 + 防运镜崩坏</div>
+      <h1>即梦 / 可灵 AI 短剧角色不换脸与运镜防废片实操指南</h1>
+      <p>做 AI 短剧最烧积分的两大死穴：① 切个镜头主角就换脸换衣服；② 写了“电影感炫酷运镜”导致画面撕裂、2D 僵硬放大。本指南拆解 4 步可复用工业管线，文末附 5ms 免费在线运镜改写器与角色三视图生成器。</p>
+      <div class="hero-actions">
+        <a href="character-consistency-generator.html" class="btn btn-primary">👤 一键生成三视图 &amp; 锁脸母版词</a>
+        <a href="jimeng-zh.html" class="btn">⚡ 打开即梦 / 可灵运镜体检工作台</a>
+      </div>
+    </header>
+    <section class="sec">
+      <h2>第一步：四步角色不换脸工业流水线</h2>
+      <div class="cards-2">
+        <div class="item-card">
+          <span class="badge b-PASS">STEP 01 · 先定母版</span>
+          <h3>生成“中性棚拍纯灰底”全身正面母版</h3>
+          <p>千万别直接拿带霓虹侧逆光、强烈阴影的剧照当参考图！强光影会被模型“焊死”在角色脸上，一换场景就畸变。必须先生成柔和均匀棚拍光、无强烈投影、双手略离躯干的中性正面主图并永久锁定。</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">STEP 02 · 衍生正交三视图</span>
+          <h3>用母版衍生 16:9 正/侧/背正交三视图</h3>
+          <p>上传母版图并严格锁定“发型配饰数量、服装层级、三色主调 100% 一致”，生成同一水平基线对齐的正面、90°纯侧面与背面视图，彻底解决主角一转身衣服花纹就变样的问题。</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">STEP 03 · 3×3 表情表</span>
+          <h3>只改面部肌肉，锁死五官骨架</h3>
+          <p>近景特写（哭泣、冷笑、惊愕、坚定）最容易换脸。先用母版一次性生成 3×3 表情九宫格，后续每个情绪特写镜头直接拿对应表情格作为图生视频首帧，脸型一致性立刻翻倍。</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">STEP 04 · 6 槽位物理运镜公式</span>
+          <h3>I2V 首帧锁 + 单一物理机位 + 减速定格</h3>
+          <p>图生视频提示词必须按 6 槽位编写：<strong>①首帧外貌锁 → ②起幅景别与水平线 → ③单一物理动作（推进/横移/150°半弧/固定拉焦）→ ④明确时长匀速 → ⑤背景刚性光线连续 → ⑥末段减速停稳</strong>。</p>
+        </div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>第二步：直接粘贴你的中文短剧提示词，5ms 自动排雷改写</h2>
+      <section class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>① 粘贴你的视频提示词（5ms 本地体检）</span>
+          <label style="font-size:12px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:6px;">
+            <input type="checkbox" id="sg-i2v" checked /> 图生视频首帧锁
+          </label>
+        </div>
+        <div class="demo-row"><button type="button" class="chip" data-demo="电影感大片，8K超高清，镜头一边变焦拉近一边环绕古风白衣女侠，震撼炫酷运镜，先拔剑然后转身飞上屋顶再特写眼神。">古风短剧多轴叠满翻车</button>
+<button type="button" class="chip" data-demo="现代都市办公室，镜头放大拉近霸总特写，电影级质感，高级感，4K。">霸总/现代剧变焦僵硬放大</button>
+<button type="button" class="chip" data-demo="高级香水瓶广告，360度疯狂环绕加变焦推进，炫酷转场，史诗级大片。">电商带货产品扭曲变形</button></div>
+        <textarea id="sg-input">电影感大片，8K超高清，镜头一边变焦拉近一边环绕古风白衣女侠，震撼炫酷运镜，先拔剑然后转身飞上屋顶再特写眼神。</textarea>
+        <div class="fix-out">
+          <div class="fix-out-head">
+            <strong style="font-size:13px;color:#6ee7b7;">⚡ 一键稳片改写结果</strong>
+            <span id="sg-delta" class="badge b-PASS">100/100</span>
+            <button type="button" id="sg-copy" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">📋 复制稳片词</button>
+          </div>
+          <div id="sg-fixed" class="fix-pre"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>② 10 项物理运镜雷区诊断（C01–C10）</span></div>
+        <div class="score-box">
+          <div id="sg-score" class="score-big">--</div>
+          <div>
+            <span id="sg-badge" class="badge b-WARN">CHECKING</span>
+            <p id="sg-desc" style="font-size:13px;color:var(--muted);"></p>
+          </div>
+        </div>
+        <div id="sg-findings" class="findings"></div>
+      </div>
+    </section>
+    </section>
+    
+    <section class="sec">
+      <h2>常见问题 (FAQ)</h2>
+      <div class="faq-list"><div class="faq-item"><h3>为什么我在即梦/可灵里写了“电影感、8K、炫酷运镜”反而更容易出废片？</h3><p>“电影感/炫酷运镜”不含任何物理轨迹指令，扩散模型只能随机猜测机位轨迹，极易产生晃动、2D 扁平缩放和面部融化。换成具体的“中景起幅、沿光轴缓慢匀速推进5秒、末段停稳”后稳片率会大幅提升。</p></div>
+<div class="faq-item"><h3>这套工具和浏览器插件收费吗？</h3><p>网页版体检改写器、30+运镜词库、角色锁脸生成器、MCP Server 以及 Chrome/Edge/Firefox 浏览器插件全部 100% 免费离线运行；如需完整 4 合 1 专业 Agent Skills 套件可按需选配。</p></div></div>
+    </section>
+    <section class="cta-strip">
+      <div>
+        <h2 style="font-size:20px;margin-bottom:6px;">想要完整 60 套短剧运镜 + 角色八视图锁脸 + 4 合 1 专业技能套件？</h2>
+        <p style="font-size:13.5px;color:var(--muted);">免费在线工具、本地 MCP Server 与 Edge/Chrome/Firefox 插件永久免费；如需完整 4 套专业 Agent Skills（运镜合同 + 角色锁脸 + 分镜首帧 + 游戏资产），可一次性买断立省 33%（原价 $14.98，现 $9.99 终身使用）。</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&amp;utm_source=shotguard_seo_web" target="_blank" rel="noopener" class="btn btn-amber">🔥 解锁 4 合 1 专业套件 · $9.99 (省33%)</a>
+        <a href="install.html" class="btn btn-primary">⚡ 免费装插件 / MCP v1.4</a>
+      </div>
+    </section>
+    <footer class="footer">
+    <div>© 2026 ShotGuard AI Video Prompt Studio · 100% Client-Side &amp; Local MCP, Zero Tracking</div>
+    <div class="footer-links">
+      <a href="index.html">Prompt Fixer</a>
+      <a href="kling-prompt-checker.html">Kling Checker</a>
+      <a href="runway-camera-prompts.html">Runway Gen-4</a>
+      <a href="sora-veo-motion-guide.html">Sora &amp; Veo 3</a>
+      <a href="hailuo-wan-prompt-checker.html">Hailuo &amp; Wan</a>
+      <a href="jimeng-zh.html">即梦/可灵中文工具</a>
+      <a href="camera-movements-library.html">Camera Library</a>
+      <a href="character-consistency-generator.html">Character Lock</a>
+      <a href="mcp-server.html">MCP Server</a>
+      <a href="guide-fix-kling-zoom-drift.html">Fix Kling Zoom Guide</a>
+      <a href="guide-ai-short-drama-consistency.html">AI短剧防换脸指南</a>
+      <a href="install.html">Browser Extension v1.4</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+  </main>
+  <script src="assets/shotguard-web.js"></script>
+  
+</body>
+</html>

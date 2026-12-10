@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""构建 8 页中英双语 Programmatic SEO 在线工具站 + sitemap.xml + robots.txt。"""
+"""构建 12 页中英双语 Programmatic SEO + GEO 在线工具站 + sitemap.xml + robots.txt。"""
 from __future__ import annotations
 
 import json
@@ -8,8 +8,8 @@ from datetime import date
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE_URL = "https://287523023qq-hue.github.io/ai-cinematic-skills"
-RELEASE_URL = "https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/tag/v1.3.0"
-TODAY = "2026-12-06"
+RELEASE_URL = "https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/tag/v1.4.0"
+TODAY = "2026-12-10"
 
 
 def nav_html(active: str, zh: bool = False) -> str:
@@ -17,16 +17,17 @@ def nav_html(active: str, zh: bool = False) -> str:
         ("index.html", "首页工具" if zh else "Prompt Fixer"),
         ("kling-prompt-checker.html", "Kling"),
         ("runway-camera-prompts.html", "Runway"),
-        ("sora-veo-motion-guide.html", "Sora & Veo"),
+        ("hailuo-wan-prompt-checker.html", "Hailuo & Wan"),
         ("jimeng-zh.html", "即梦/可灵中文版"),
-        ("camera-movements-library.html", "40+ 运镜词库" if zh else "40+ Movements"),
+        ("camera-movements-library.html", "30+ 运镜词库" if zh else "Camera Library"),
         ("character-consistency-generator.html", "角色锁脸" if zh else "Character Lock"),
+        ("mcp-server.html", "MCP Server"),
     ]
     nav_items = "\n        ".join(
         f'<a href="{href}" class="{"active" if href == active else ""}">{label}</a>'
         for href, label in links
     )
-    cta = "免费装插件 v1.3" if zh else "Install Extension"
+    cta = "免费装插件 v1.4" if zh else "Install v1.4"
     return f"""<nav class="nav">
     <div class="nav-in">
       <a href="index.html" class="brand"><span class="brand-mark">SG</span><span>ShotGuard Studio</span></a>
@@ -40,16 +41,20 @@ def nav_html(active: str, zh: bool = False) -> str:
 
 def footer_html() -> str:
     return f"""<footer class="footer">
-    <div>© 2026 ShotGuard AI Video Prompt Studio · 100% Client-Side, Zero Tracking</div>
+    <div>© 2026 ShotGuard AI Video Prompt Studio · 100% Client-Side &amp; Local MCP, Zero Tracking</div>
     <div class="footer-links">
       <a href="index.html">Prompt Fixer</a>
       <a href="kling-prompt-checker.html">Kling Checker</a>
       <a href="runway-camera-prompts.html">Runway Gen-4</a>
-      <a href="sora-veo-motion-guide.html">Sora & Veo 3</a>
+      <a href="sora-veo-motion-guide.html">Sora &amp; Veo 3</a>
+      <a href="hailuo-wan-prompt-checker.html">Hailuo &amp; Wan</a>
       <a href="jimeng-zh.html">即梦/可灵中文工具</a>
-      <a href="camera-movements-library.html">40+ Camera Moves</a>
+      <a href="camera-movements-library.html">Camera Library</a>
       <a href="character-consistency-generator.html">Character Lock</a>
-      <a href="install.html">Browser Extension</a>
+      <a href="mcp-server.html">MCP Server</a>
+      <a href="guide-fix-kling-zoom-drift.html">Fix Kling Zoom Guide</a>
+      <a href="guide-ai-short-drama-consistency.html">AI短剧防换脸指南</a>
+      <a href="install.html">Browser Extension v1.4</a>
       <a href="privacy.html">Privacy Policy</a>
     </div>
   </footer>"""
@@ -121,11 +126,11 @@ def wrap_page(
     <section class="cta-strip">
       <div>
         <h2 style="font-size:20px;margin-bottom:6px;">{"想要完整 60 套短剧运镜 + 角色八视图锁脸 + 4 合 1 专业技能套件？" if zh else "Want the Complete 4-in-1 AI Filmmaking & Character Consistency Suite?"}</h2>
-        <p style="font-size:13.5px;color:var(--muted);">{"免费在线工具 & Edge/Chrome/Firefox 插件永久免费；如需完整 4 套专业 Agent Skills（运镜合同 + 角色锁脸 + 分镜首帧 + 游戏资产），可一次性买断立省 33%（原价 $14.98，现 $9.99 终身使用）。" if zh else "This web checker & ShotGuard v1.3 browser extension are 100% free forever. Upgrade once for all 4 production AI Agent Skills (Cinematic Shots + Character Lock + Storyboard Visuals + Game Universe) — $9.99 lifetime (Save 33%)."}</p>
+        <p style="font-size:13.5px;color:var(--muted);">{"免费在线工具、本地 MCP Server 与 Edge/Chrome/Firefox 插件永久免费；如需完整 4 套专业 Agent Skills（运镜合同 + 角色锁脸 + 分镜首帧 + 游戏资产），可一次性买断立省 33%（原价 $14.98，现 $9.99 终身使用）。" if zh else "This web checker, ShotGuard MCP Server & v1.4 browser extension are 100% free forever. Upgrade once for all 4 production AI Agent Skills (Cinematic Shots + Character Lock + Storyboard Visuals + Game Universe) — $9.99 lifetime (Save 33%)."}</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&amp;utm_source=shotguard_seo_web" target="_blank" rel="noopener" class="btn btn-amber">{"🔥 解锁 4 合 1 专业套件 · $9.99 (省33%)" if zh else "🔥 Get 4-in-1 Pro Suite · $9.99 (Save 33%)"}</a>
-        <a href="install.html" class="btn btn-primary">{"⚡ 免费装浏览器插件 v1.3" if zh else "⚡ Install Free Extension v1.3"}</a>
+        <a href="install.html" class="btn btn-primary">{"⚡ 免费装插件 / MCP v1.4" if zh else "⚡ Install Extension / MCP v1.4"}</a>
       </div>
     </section>
     {footer_html()}
@@ -221,12 +226,13 @@ def build_all() -> None:
     # 1. index.html (Global Hub)
     idx_body = f"""
     <header class="hero">
-      <div class="kicker">⚡ 100% Free · Offline Deterministic Engine · v1.3</div>
+      <div class="kicker">⚡ 100% Free · Offline Deterministic Engine + MCP Server · v1.4</div>
       <h1>Fix AI Video Camera Drift &amp; 2D Zoom Bugs Before You Burn Credits</h1>
-      <p>Paste any Kling, Runway, Sora, Veo, Hailuo, or Jimeng prompt. ShotGuard catches 10 camera-physics failure traps in 5ms and compiles a clean 6-slot Motion Contract ready to paste.</p>
+      <p>Paste any Kling, Runway, Sora, Veo, Hailuo, Wan, or Jimeng prompt. ShotGuard catches 10 camera-physics failure traps in 5ms and compiles a clean 6-slot Motion Contract ready to paste.</p>
       <div class="hero-actions">
-        <a href="install.html" class="btn btn-primary">⚡ Install Free Browser Extension (Edge / Chrome / Firefox)</a>
-        <a href="jimeng-zh.html" class="btn">🇨🇳 切换到即梦 / 可灵中文工作台</a>
+        <a href="install.html" class="btn btn-primary">⚡ Install Free Browser Extension v1.4</a>
+        <a href="mcp-server.html" class="btn">🔌 Use in Claude / Cursor (MCP)</a>
+        <a href="jimeng-zh.html" class="btn">🇨🇳 即梦 / 可灵中文工作台</a>
       </div>
     </header>
     {linter_section(
@@ -245,9 +251,13 @@ def build_all() -> None:
         <a href="kling-prompt-checker.html" class="item-card"><h3>Kling AI Prompt Checker</h3><p>Fix Kling 2D zoom cropping, face drift, and multi-axis collapse with optical dolly contracts.</p></a>
         <a href="runway-camera-prompts.html" class="item-card"><h3>Runway Gen-4 Camera Linter</h3><p>Clean single-axis pan, truck, rack-focus &amp; parallax prompts tuned for Runway Gen-3/Gen-4.</p></a>
         <a href="sora-veo-motion-guide.html" class="item-card"><h3>Sora &amp; Veo 3 Motion Guide</h3><p>Compile physical rig trajectories with pace curves and end-frame holds for Sora &amp; Google Veo.</p></a>
+        <a href="hailuo-wan-prompt-checker.html" class="item-card"><h3>Hailuo &amp; Wan Video Linter</h3><p>Stabilize MiniMax Hailuo &amp; Alibaba Wan camera tracks, eliminate swirl warp &amp; buzzword fluff.</p></a>
         <a href="jimeng-zh.html" class="item-card"><h3>即梦 / 可灵防废片中文工具</h3><p>专为中文 AI 短剧、漫剧与电商带货打造的 10 项运镜防崩体检与一键改写器。</p></a>
-        <a href="camera-movements-library.html" class="item-card"><h3>40+ Cinema Camera Library</h3><p>Filterable bilingual library of 30+ verified physical camera moves with 1-click copy.</p></a>
+        <a href="mcp-server.html" class="item-card"><h3>ShotGuard MCP Server</h3><p>Zero-dependency Python stdio MCP server + .mcpb bundle for Claude Desktop, Cursor &amp; Claude Code.</p></a>
+        <a href="camera-movements-library.html" class="item-card"><h3>30+ Cinema Camera Library</h3><p>Filterable bilingual library of 30+ verified physical camera moves with 1-click copy.</p></a>
         <a href="character-consistency-generator.html" class="item-card"><h3>Character Turnaround Lock</h3><p>Generate neutral studio master sheets, 3-view turnarounds, and 3x3 expression grids.</p></a>
+        <a href="guide-fix-kling-zoom-drift.html" class="item-card"><h3>Fix Kling 2D Zoom &amp; Face Drift</h3><p>5 real before/after prompt repairs showing why physical dolly beats raw zoom every time.</p></a>
+        <a href="guide-ai-short-drama-consistency.html" class="item-card"><h3>AI 短剧角色不换脸完整指南</h3><p>中性母版 + 正交三视图 + 6 槽位物理运镜，告别即梦/可灵十镜九崩的实操手册。</p></a>
       </div>
     </section>
     """
@@ -577,40 +587,49 @@ def build_all() -> None:
         extra_script=char_script,
     )))
 
-    # 8. install.html (Browser Extension & Userscript Install Hub)
+    # 8. install.html (Browser Extension, Userscript & MCP Server Install Hub)
     install_body = f"""
     <header class="hero">
-      <div class="kicker">🧩 ShotGuard v1.3.0 · Zero Permissions · 100% Local</div>
+      <div class="kicker">🧩 ShotGuard v1.4.0 · Browser Extension + Zero-Dependency MCP Server</div>
       <h1>Install ShotGuard AI Video Prompt Copilot</h1>
-      <p>Run 5ms camera physics checks and 1-click safe rewrites directly inside Kling, Jimeng, Dreamina, Runway, Sora, Veo, Hailuo, Wan, PixVerse, Pika, ChatGPT &amp; Claude.</p>
+      <p>Run 5ms camera physics checks and 1-click safe rewrites inside Kling, Jimeng, Dreamina, Runway, Sora, Veo, Hailuo, Wan, Pika — or directly inside Claude Desktop, Cursor &amp; Claude Code via MCP.</p>
     </header>
-    <section class="cards-3">
+    <section class="cards-2">
       <div class="item-card">
         <span class="badge b-PASS">Chrome &amp; Microsoft Edge (MV3)</span>
-        <h3>Chromium Store Package v1.3.0</h3>
-        <p>Load directly in Chrome, Edge, Arc, or Brave via Developer Mode — or install from official store listings.</p>
-        <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/download/v1.3.0/shotguard-chrome-edge-store-v1.3.0.zip" class="btn btn-primary" style="justify-content:center;">⬇ Download Chrome/Edge Zip</a>
+        <h3>Chromium Store Package v1.4.0</h3>
+        <p>Load directly in Chrome, Edge, Arc, or Brave via Developer Mode — zero tracking, zero host telemetry.</p>
+        <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/download/v1.4.0/shotguard-chrome-edge-store-v1.4.0.zip" class="btn btn-primary" style="justify-content:center;">⬇ Download Chrome/Edge Zip v1.4.0</a>
       </div>
       <div class="item-card">
         <span class="badge b-PASS">Mozilla Firefox (AMO Ready)</span>
-        <h3>Firefox Add-on Package v1.3.0</h3>
+        <h3>Firefox Add-on Package v1.4.0</h3>
         <p>Built with MV3 gecko manifest &amp; explicit zero-data-collection declaration for Firefox 109+.</p>
-        <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/download/v1.3.0/shotguard-firefox-addons-v1.3.0.zip" class="btn btn-primary" style="justify-content:center;">⬇ Download Firefox Zip</a>
+        <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/download/v1.4.0/shotguard-firefox-addons-v1.4.0.zip" class="btn btn-primary" style="justify-content:center;">⬇ Download Firefox Zip v1.4.0</a>
+      </div>
+      <div class="item-card">
+        <span class="badge b-PASS">Claude Desktop / Cursor / Claude Code</span>
+        <h3>ShotGuard MCP Bundle (.mcpb) v1.4.0</h3>
+        <p>Zero-dependency Python 3 stdlib stdio MCP server with 4 read-only annotated tools. No pip install or API key needed.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/download/v1.4.0/shotguard-mcp-v1.4.0.mcpb" class="btn btn-primary" style="flex:1;justify-content:center;">⬇ Download .mcpb</a>
+          <a href="mcp-server.html" class="btn" style="flex:1;justify-content:center;">📖 MCP Config Guide</a>
+        </div>
       </div>
       <div class="item-card">
         <span class="badge b-WARN">Safari / Any Browser</span>
-        <h3>Tampermonkey Userscript</h3>
+        <h3>Tampermonkey Userscript v1.4.0</h3>
         <p>Single-file userscript (34 KB) that works in Tampermonkey or Violentmonkey across any desktop browser.</p>
-        <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/download/v1.3.0/shotguard.user.js" class="btn" style="justify-content:center;">⬇ Install shotguard.user.js</a>
+        <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/download/v1.4.0/shotguard.user.js" class="btn" style="justify-content:center;">⬇ Install shotguard.user.js</a>
       </div>
     </section>
     <section class="sec">
       <h2>30-Second Manual Install (Chrome / Edge)</h2>
       <div class="card">
         <ol style="padding-left:20px;color:var(--muted);display:grid;gap:8px;font-size:14px;">
-          <li>Download <a href="{RELEASE_URL}">ShotGuard v1.3.0</a> and unzip the folder.</li>
+          <li>Download <a href="{RELEASE_URL}">ShotGuard v1.4.0</a> and unzip the folder.</li>
           <li>Open <code>chrome://extensions</code> or <code>edge://extensions</code> and enable <strong>Developer Mode</strong>.</li>
-          <li>Click <strong>Load Unpacked</strong> and select the unzipped folder. Open Kling, Jimeng, Runway, Sora, or Veo — the floating ShotGuard pill appears automatically!</li>
+          <li>Click <strong>Load Unpacked</strong> and select the unzipped folder. Open Kling, Jimeng, Runway, Sora, Veo, or Hailuo — the floating ShotGuard pill appears automatically!</li>
         </ol>
       </div>
     </section>
@@ -618,28 +637,277 @@ def build_all() -> None:
     pages.append(("install.html", wrap_page(
         filename="install.html",
         lang="en",
-        title="Install ShotGuard v1.3 — Chrome, Edge, Firefox & Tampermonkey AI Video Copilot",
-        description="Download and install ShotGuard v1.3 for Chrome, Microsoft Edge, Firefox, or Tampermonkey. Live camera prompt checking inside Kling, Jimeng, Runway, Sora, Veo & Hailuo.",
-        keywords="shotguard chrome extension, kling ai browser extension, runway prompt extension, edge addon ai video",
+        title="Install ShotGuard v1.4 — Chrome, Edge, Firefox Extension & MCP Server",
+        description="Download and install ShotGuard v1.4 for Chrome, Microsoft Edge, Firefox, Tampermonkey, or Claude Desktop/Cursor MCP. Live camera prompt checking inside Kling, Jimeng, Runway, Sora, Veo & Hailuo.",
+        keywords="shotguard chrome extension, shotguard mcp server, kling ai browser extension, runway prompt extension, edge addon ai video",
         body_html=install_body,
         faq_items=[
-            ("What permissions does ShotGuard require?", "Zero broad permissions — no browsing history, no cookies, no storage sync, and no external network requests. It only injects a local Shadow-DOM helper widget on supported AI video generator pages."),
+            ("What permissions does ShotGuard require?", "Zero broad permissions — no browsing history, no cookies, no storage sync, and no external network requests. Both the browser extension and MCP server run 100% locally."),
             ("Is the source code open for inspection?", "Yes, full MIT-licensed source code is publicly auditable on GitHub at 287523023qq-hue/camera-prompt-quickcheck."),
+        ],
+    )))
+
+    # 9. mcp-server.html (ShotGuard MCP Server for Claude Desktop, Cursor & Claude Code)
+    mcp_config = """{
+  "mcpServers": {
+    "shotguard": {
+      "command": "python3",
+      "args": ["/path/to/camera-prompt-quickcheck/scripts/mcp_server.py"]
+    }
+  }
+}"""
+    mcp_body = f"""
+    <header class="hero">
+      <div class="kicker">🔌 Model Context Protocol (MCP) · Zero Dependencies · Python 3 Stdlib · MIT</div>
+      <h1>ShotGuard MCP Server for Claude Desktop, Cursor &amp; Claude Code</h1>
+      <p>Give your AI coding or writing agent 4 local, read-only camera physics tools in 5ms — audit Kling/Runway/Sora/Veo/Hailuo/Jimeng prompts, auto-rewrite drifting camera tracks, search 30+ verified cinema moves, and generate character turnaround sheets without API keys.</p>
+      <div class="hero-actions">
+        <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/download/v1.4.0/shotguard-mcp-v1.4.0.mcpb" class="btn btn-primary">⬇ Download shotguard-mcp-v1.4.0.mcpb</a>
+        <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck" target="_blank" rel="noopener" class="btn">⭐ GitHub Repository (MIT)</a>
+        <a href="https://glama.ai/mcp/servers/287523023qq-hue/camera-prompt-quickcheck" target="_blank" rel="noopener" class="btn">🔍 View on Glama MCP</a>
+      </div>
+    </header>
+    <section class="sec">
+      <h2>1-Minute Setup (Claude Desktop / Cursor / Windsurf / Claude Code)</h2>
+      <div class="card">
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">Clone <code>287523023qq-hue/camera-prompt-quickcheck</code> (zero <code>pip install</code> required — uses Python 3 standard library only) and paste this into <code>claude_desktop_config.json</code> or <code>.cursor/mcp.json</code>:</p>
+        <div class="code-snippet" id="mcp-json-cfg">{mcp_config}</div>
+        <button type="button" class="btn btn-primary" style="margin-top:8px;padding:7px 14px;font-size:12.5px;" onclick="ShotGuardWeb.copyText(document.getElementById('mcp-json-cfg').textContent, 'MCP config JSON copied!')">📋 Copy MCP JSON Config</button>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>4 Read-Only Annotated MCP Tools</h2>
+      <div class="cards-2">
+        <div class="item-card">
+          <span class="badge b-PASS">readOnlyHint: true</span>
+          <h3><code>lint_camera_prompt</code></h3>
+          <p>Scores any English or Chinese AI video prompt (0–100) against 10 deterministic physics rules (<code>C01–C10</code>) in 5ms: missing rig mechanism, raw 2D zoom trap, 3+ competing axes, buzzword fluff, missing horizon/subject anchor, missing end-settle, and missing I2V identity lock.</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">readOnlyHint: true</span>
+          <h3><code>rewrite_camera_prompt</code></h3>
+          <p>Deterministically rewrites broken prompts into a clean 100/100 6-slot physical Motion Contract tuned for Kling, Runway Gen-4, Sora, Veo 3, Hailuo, or Jimeng while preserving the user's subject.</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">readOnlyHint: true</span>
+          <h3><code>search_camera_movements</code></h3>
+          <p>Queries verified bilingual (EN/ZH) cinema camera movement templates by keyword or rig category (dolly, truck, orbit, rack focus, crane, tracking, aerial, specialty).</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">readOnlyHint: true</span>
+          <h3><code>generate_character_lock_pack</code></h3>
+          <p>Compiles a 4-asset character consistency kit: neutral studio master portrait, 3-view orthographic turnaround sheet, 3×3 expression sheet, and I2V identity lock prefix.</p>
+        </div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>Try the Exact Same Linter Engine Live in Your Browser</h2>
+      {linter_section(
+          default_prompt="Epic cinematic zoom in and spin 360 around a cyberpunk courier in neon rain, 8k masterpiece.",
+          demos=[
+              ("Test: Kling Dolly+Orbit Clash", "Epic cinematic zoom in and spin 360 around a cyberpunk courier in neon rain, 8k masterpiece."),
+              ("Test: Veo 3 Missing Settle", "Tracking shot following a red vintage car through misty mountain hairpin bends."),
+              ("Test: 中文可灵运镜体检", "电影感大片，8K，镜头变焦推进同时环绕古风女侠，炫酷转场。"),
+          ],
+          zh=False,
+      )}
+    </section>
+    """
+    pages.append(("mcp-server.html", wrap_page(
+        filename="mcp-server.html",
+        lang="en",
+        title="ShotGuard MCP Server — AI Video Camera Prompt Linter for Claude & Cursor",
+        description="Zero-dependency Python stdio MCP server (shotguard-mcp v1.4.0) for Claude Desktop, Cursor, and Claude Code. Lint and rewrite Kling, Runway, Sora, Veo, Hailuo & Jimeng video prompts offline.",
+        keywords="mcp server ai video, kling mcp server, runway prompt mcp, claude desktop video prompt tool, model context protocol multimedia, shotguard mcp",
+        body_html=mcp_body,
+        faq_items=[
+            ("Does ShotGuard MCP Server require any API keys or pip packages?", "No. scripts/mcp_server.py uses only the Python 3 standard library and executes 100% locally over stdio with zero external network calls."),
+            ("Which MCP clients support ShotGuard?", "Claude Desktop (via JSON config or .mcpb bundle), Cursor, Claude Code, Windsurf, Cline, and any standard JSON-RPC 2.0 stdio MCP client."),
+        ],
+    )))
+
+    # 10. hailuo-wan-prompt-checker.html (Hailuo AI / MiniMax & Alibaba Wan Video)
+    hailuo_body = f"""
+    <header class="hero">
+      <div class="kicker">🌊 MiniMax Hailuo AI &amp; Alibaba Wan 2.1 / Wan 3.0 Camera Tuner</div>
+      <h1>Free Hailuo AI &amp; Wan Video Camera Prompt Checker &amp; Fixer</h1>
+      <p>MiniMax Hailuo and Alibaba Wan excel at fluid subject motion — until stacked camera verbs, raw "zoom in", or missing horizon locks cause swirling backgrounds and warped faces. Lint and repair your prompt in 5ms before spending credits.</p>
+    </header>
+    {linter_section(
+        default_prompt="Cinematic 8k video of a barista pouring latte art, zoom in slowly while panning right and orbiting 360 degrees, stunning dynamic motion.",
+        demos=[
+            ("Hailuo Swirl Bug (Zoom+Orbit)", "Cinematic 8k video of a barista pouring latte art, zoom in slowly while panning right and orbiting 360 degrees, stunning dynamic motion."),
+            ("Wan 2.1 I2V Drift Fix", "Girl in white linen dress walking through Kyoto bamboo grove, epic camera move, masterpiece."),
+            ("海螺/通义万相中文防崩", "海螺AI大片质感，4K，镜头拉近同时环绕咖啡师拉花，炫酷运镜，背景虚化。"),
+        ],
+        zh=False,
+    )}
+    <section class="sec">
+      <h2>Why Hailuo &amp; Wan Prompts Fail (and How ShotGuard Repairs Them)</h2>
+      <div class="cards-3">
+        <div class="item-card"><h3>1. Single Rig Axis Rule</h3><p>Hailuo and Wan interpret 2–3 combined axes (zoom + orbit + tilt) as swirling vortex deformation. Lock to 1 physical axis (e.g., steady dolly-in or lateral truck).</p></div>
+        <div class="item-card"><h3>2. Explicit Pace &amp; Brake</h3><p>Add measurable pace ("slow steady 5-second glide") and a terminal settle ("easing gently to hold steady") so the final second stays crisp for editing.</p></div>
+        <div class="item-card"><h3>3. I2V Identity Anchor</h3><p>For Image-to-Video on Hailuo/Wan/Seedance, prepend an immutable reference lock ("Preserve exact face, hair, and outfit from the reference frame") to stop morphing.</p></div>
+      </div>
+    </section>
+    """
+    pages.append(("hailuo-wan-prompt-checker.html", wrap_page(
+        filename="hailuo-wan-prompt-checker.html",
+        lang="en",
+        title="Free Hailuo AI (MiniMax) & Wan Video Camera Prompt Checker | ShotGuard",
+        description="Free camera prompt physics checker and 1-click rewriter for MiniMax Hailuo AI, Alibaba Wan 2.1/3.0, and Seedance. Stop background swirl, 2D zoom crops, and I2V face drift.",
+        keywords="hailuo ai prompt checker, minimax video camera prompts, alibaba wan 2.1 camera control, wan video prompt fixer, seedance camera prompt",
+        body_html=hailuo_body,
+        faq_items=[
+            ("Does Hailuo AI understand cinema rig terms like dolly-in and truck left?", "Yes. Hailuo and Wan respond far more accurately to concrete physical rig motions (dolly-in, truck left, locked tripod rack focus) than vague adjectives like 'epic dynamic camera'."),
+            ("How do I stop background buildings from melting in Wan I2V clips?", "Use ShotGuard's 6-slot Motion Contract: lock a level horizon, limit to 1 camera axis, state 'rigid non-flickering architecture', and add an explicit end-frame settle."),
+        ],
+    )))
+
+    # 11. guide-fix-kling-zoom-drift.html (Long-Tail EN Tutorial)
+    guide_en_body = f"""
+    <header class="hero">
+      <div class="kicker">📘 Practical Field Guide · 5 Before/After Camera Physics Repairs</div>
+      <h1>How to Fix Kling AI Flat 2D Zoom &amp; Face Drift (5 Real Prompt Fixes)</h1>
+      <p>90% of wasted Kling, Runway, and Sora credits come from writing vague camera words ("zoom in", "cinematic dynamic shot") instead of a physical 6-slot Motion Contract. Compare these 5 broken vs. 100/100 repaired prompts and test yours live below.</p>
+    </header>
+    <section class="sec">
+      <h2>5 Real Before / After Camera Prompt Repairs</h2>
+      <div class="cards-2">
+        <div class="item-card">
+          <span class="badge b-FAIL">BEFORE · Score 24/100 (2D Crop + Fluff)</span>
+          <h3>1. Raw "Zoom In" Portrait Collapse</h3>
+          <div class="code-snippet">Cinematic epic 8k shot, zoom in on detective's face in neon rain, masterpiece.</div>
+          <span class="badge b-PASS">AFTER · Score 100/100 (Optical Dolly-In)</span>
+          <div class="code-snippet">Preserve exact appearance from reference frame. Starting from an eye-level medium shot with level horizon and centered subject, perform a slow steady dolly-in along the optical axis over 5 seconds into an eye-level close-up; natural 3D rain parallax, continuous lighting, easing gently to hold steady.</div>
+        </div>
+        <div class="item-card">
+          <span class="badge b-FAIL">BEFORE · Score 18/100 (Multi-Axis Melt)</span>
+          <h3>2. 360° Product Orbit Logo Distortion</h3>
+          <div class="code-snippet">Luxury perfume bottle, spin 360 degrees around while zooming in and tilting up, stunning 4k.</div>
+          <span class="badge b-PASS">AFTER · Score 100/100 (45° Hero Arc)</span>
+          <div class="code-snippet">Preserve exact product packaging, logo text, and specular texture 100%. Fixed on tabletop center, camera glides along a smooth constant-radius 45-degree arc at 15-degree elevation over 5 seconds; crisp reflections, rigid bottle silhouette, resting steadily.</div>
+        </div>
+        <div class="item-card">
+          <span class="badge b-FAIL">BEFORE · Score 32/100 (Unanchored Drift)</span>
+          <h3>3. Walking Dialogue Background Flicker</h3>
+          <div class="code-snippet">Follow the woman walking down the night street talking, dynamic handheld feel.</div>
+          <span class="badge b-PASS">AFTER · Score 100/100 (Constant-Speed Lead Track)</span>
+          <div class="code-snippet">Preserve exact face and outfit. Facing approaching subject at eye level, camera dollys smoothly backward matching walking speed to maintain constant medium framing for 5 seconds; locked horizon, continuous non-flickering neon street lights, easing gently to stop.</div>
+        </div>
+        <div class="item-card">
+          <span class="badge b-FAIL">BEFORE · Score 36/100 (No Focus Anchor)</span>
+          <h3>4. Dramatic Reveal Without Rack Focus Lock</h3>
+          <div class="code-snippet">Camera focuses on the girl then shifts to the mysterious letter on the table, cinematic.</div>
+          <span class="badge b-PASS">AFTER · Score 100/100 (Locked Tripod Rack Focus)</span>
+          <div class="code-snippet">Locked tripod with zero camera movement and rigid framing. Perform a smooth 3-second rack focus from the foreground subject's sharp eyes onto the letter on the background table; foreground softens cleanly while the letter locks razor-sharp and holds 1s.</div>
+        </div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>Test &amp; Auto-Fix Your Own Prompt Now</h2>
+      {linter_section(
+          default_prompt="Cinematic epic 8k shot, zoom in on detective's face in neon rain, masterpiece.",
+          demos=[
+              ("Try Example 1: Portrait 2D Zoom", "Cinematic epic 8k shot, zoom in on detective's face in neon rain, masterpiece."),
+              ("Try Example 2: Product Spin Melt", "Luxury perfume bottle, spin 360 degrees around while zooming in and tilting up, stunning 4k."),
+              ("Try Example 3: Unanchored Follow", "Follow the woman walking down the night street talking, dynamic handheld feel."),
+          ],
+          zh=False,
+      )}
+    </section>
+    """
+    pages.append(("guide-fix-kling-zoom-drift.html", wrap_page(
+        filename="guide-fix-kling-zoom-drift.html",
+        lang="en",
+        title="How to Fix Kling AI Flat 2D Zoom & Face Drift (5 Before/After Fixes) | ShotGuard",
+        description="Stop Kling AI 2D zoom cropping, face morphing, and multi-axis background distortion. 5 real before/after camera prompt repairs plus a free 5ms interactive prompt fixer.",
+        keywords="fix kling ai zoom, kling ai face drift, kling i2v prompt guide, dolly in vs zoom in ai video, stop ai video warping",
+        body_html=guide_en_body,
+        faq_items=[
+            ("Why does 'zoom in' look worse than 'dolly-in' in Kling AI?", "'Zoom in' biases diffusion video models toward 2D digital crop-and-scale with no depth parallax, whereas 'slow steady dolly-in along the optical axis' moves the virtual camera through 3D space so foreground and background separate naturally."),
+            ("What is the 6-slot Motion Contract?", "Every reliable AI video camera prompt declares 6 explicit slots: (1) Reference/Identity Lock, (2) Start Framing & Horizon Anchor, (3) Single Physical Rig Motion, (4) Measurable Pace & Duration, (5) Environment/Lighting Continuity, and (6) Terminal Settle/Hold."),
+        ],
+    )))
+
+    # 12. guide-ai-short-drama-consistency.html (Long-Tail ZH Short-Drama Tutorial)
+    guide_zh_body = f"""
+    <header class="hero">
+      <div class="kicker">🎬 中文 AI 短剧 / 漫剧实战手册 · 零换脸 + 防运镜崩坏</div>
+      <h1>即梦 / 可灵 AI 短剧角色不换脸与运镜防废片实操指南</h1>
+      <p>做 AI 短剧最烧积分的两大死穴：① 切个镜头主角就换脸换衣服；② 写了“电影感炫酷运镜”导致画面撕裂、2D 僵硬放大。本指南拆解 4 步可复用工业管线，文末附 5ms 免费在线运镜改写器与角色三视图生成器。</p>
+      <div class="hero-actions">
+        <a href="character-consistency-generator.html" class="btn btn-primary">👤 一键生成三视图 &amp; 锁脸母版词</a>
+        <a href="jimeng-zh.html" class="btn">⚡ 打开即梦 / 可灵运镜体检工作台</a>
+      </div>
+    </header>
+    <section class="sec">
+      <h2>第一步：四步角色不换脸工业流水线</h2>
+      <div class="cards-2">
+        <div class="item-card">
+          <span class="badge b-PASS">STEP 01 · 先定母版</span>
+          <h3>生成“中性棚拍纯灰底”全身正面母版</h3>
+          <p>千万别直接拿带霓虹侧逆光、强烈阴影的剧照当参考图！强光影会被模型“焊死”在角色脸上，一换场景就畸变。必须先生成柔和均匀棚拍光、无强烈投影、双手略离躯干的中性正面主图并永久锁定。</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">STEP 02 · 衍生正交三视图</span>
+          <h3>用母版衍生 16:9 正/侧/背正交三视图</h3>
+          <p>上传母版图并严格锁定“发型配饰数量、服装层级、三色主调 100% 一致”，生成同一水平基线对齐的正面、90°纯侧面与背面视图，彻底解决主角一转身衣服花纹就变样的问题。</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">STEP 03 · 3×3 表情表</span>
+          <h3>只改面部肌肉，锁死五官骨架</h3>
+          <p>近景特写（哭泣、冷笑、惊愕、坚定）最容易换脸。先用母版一次性生成 3×3 表情九宫格，后续每个情绪特写镜头直接拿对应表情格作为图生视频首帧，脸型一致性立刻翻倍。</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">STEP 04 · 6 槽位物理运镜公式</span>
+          <h3>I2V 首帧锁 + 单一物理机位 + 减速定格</h3>
+          <p>图生视频提示词必须按 6 槽位编写：<strong>①首帧外貌锁 → ②起幅景别与水平线 → ③单一物理动作（推进/横移/150°半弧/固定拉焦）→ ④明确时长匀速 → ⑤背景刚性光线连续 → ⑥末段减速停稳</strong>。</p>
+        </div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>第二步：直接粘贴你的中文短剧提示词，5ms 自动排雷改写</h2>
+      {linter_section(
+          default_prompt="电影感大片，8K超高清，镜头一边变焦拉近一边环绕古风白衣女侠，震撼炫酷运镜，先拔剑然后转身飞上屋顶再特写眼神。",
+          demos=[
+              ("古风短剧多轴叠满翻车", "电影感大片，8K超高清，镜头一边变焦拉近一边环绕古风白衣女侠，震撼炫酷运镜，先拔剑然后转身飞上屋顶再特写眼神。"),
+              ("霸总/现代剧变焦僵硬放大", "现代都市办公室，镜头放大拉近霸总特写，电影级质感，高级感，4K。"),
+              ("电商带货产品扭曲变形", "高级香水瓶广告，360度疯狂环绕加变焦推进，炫酷转场，史诗级大片。"),
+          ],
+          zh=True,
+      )}
+    </section>
+    """
+    pages.append(("guide-ai-short-drama-consistency.html", wrap_page(
+        filename="guide-ai-short-drama-consistency.html",
+        lang="zh-CN",
+        title="即梦 / 可灵 AI 短剧角色不换脸与运镜防废片实操指南 | ShotGuard",
+        description="解决即梦AI、可灵Kling做AI短剧和漫剧时的角色换脸、服装漂移与运镜撕裂问题。完整四步三视图锁脸法 + 6槽位物理运镜公式 + 免费5ms在线改写工具。",
+        keywords="即梦AI角色一致性, 可灵AI运镜防崩, AI短剧不换脸教程, AI漫剧三视图提示词, 可灵图生视频防废片",
+        body_html=guide_zh_body,
+        faq_items=[
+            ("为什么我在即梦/可灵里写了“电影感、8K、炫酷运镜”反而更容易出废片？", "“电影感/炫酷运镜”不含任何物理轨迹指令，扩散模型只能随机猜测机位轨迹，极易产生晃动、2D 扁平缩放和面部融化。换成具体的“中景起幅、沿光轴缓慢匀速推进5秒、末段停稳”后稳片率会大幅提升。"),
+            ("这套工具和浏览器插件收费吗？", "网页版体检改写器、30+运镜词库、角色锁脸生成器、MCP Server 以及 Chrome/Edge/Firefox 浏览器插件全部 100% 免费离线运行；如需完整 4 合 1 专业 Agent Skills 套件可按需选配。"),
         ],
     )))
 
     for fname, html in pages:
         (ROOT / fname).write_text(html, encoding="utf-8")
 
-    # Build sitemap.xml covering all 10 public canonical URLs
+    # Build sitemap.xml covering all 14 public canonical URLs
     sitemap_entries = [
         ("", "1.0"),
         ("kling-prompt-checker.html", "0.9"),
         ("runway-camera-prompts.html", "0.9"),
         ("sora-veo-motion-guide.html", "0.9"),
+        ("hailuo-wan-prompt-checker.html", "0.9"),
         ("jimeng-zh.html", "0.9"),
+        ("mcp-server.html", "0.95"),
         ("camera-movements-library.html", "0.9"),
         ("character-consistency-generator.html", "0.85"),
+        ("guide-fix-kling-zoom-drift.html", "0.85"),
+        ("guide-ai-short-drama-consistency.html", "0.85"),
         ("install.html", "0.85"),
         ("partner.html", "0.6"),
         ("privacy.html", "0.4"),
@@ -661,7 +929,7 @@ def build_all() -> None:
         f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n",
         encoding="utf-8",
     )
-    print(f"BUILT_SEO_PAGES: {len(pages)} + sitemap.xml + robots.txt")
+    print(f"BUILT_SEO_PAGES: {len(pages)} + sitemap.xml ({len(sitemap_entries)} URLs) + robots.txt")
 
 
 if __name__ == "__main__":

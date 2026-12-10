@@ -1,20 +1,33 @@
-# ShotGuard Studio — Free AI Video Camera Prompt Linter & Filmmaking Prompt Suite
+# ShotGuard Studio — Free AI Video Camera Prompt Linter, MCP Server & Filmmaking Suite
 
-> 100% client-side, zero-login AI video camera physics linter, 1-click safe prompt rewriter, 30+ verified bilingual cinema camera movement library, AI character consistency generator, and zero-permission browser extension (Chrome / Edge / Firefox / Tampermonkey) for Kling AI, Jimeng / Dreamina, Runway Gen-4, OpenAI Sora, Google Veo 3, and Hailuo AI.
+> 100% client-side, zero-login AI video camera physics linter, 1-click safe prompt rewriter, zero-dependency Python stdio MCP Server (v1.4.0), 30+ verified bilingual cinema camera movement library, AI character consistency generator, and zero-permission browser extension (Chrome / Edge / Firefox / Tampermonkey) for Kling AI, Jimeng / Dreamina, Runway Gen-4, OpenAI Sora, Google Veo 3, Hailuo AI (MiniMax), and Alibaba Wan.
 
-## Core Free Online Tools
+## Core Free Online Tools & MCP Server
 - [ShotGuard Camera Prompt Checker & 1-Click Fixer (Global)](https://287523023qq-hue.github.io/ai-cinematic-skills/): 5ms deterministic 10-rule camera physics audit (C01-C10) + 1-click rewrite turning broken prompts into 6-slot Motion Contracts.
+- [ShotGuard MCP Server for Claude Desktop, Cursor & Claude Code](https://287523023qq-hue.github.io/ai-cinematic-skills/mcp-server.html): Zero-dependency Python 3 stdlib stdio MCP server + `.mcpb` bundle exposing 4 read-only annotated tools (`lint_camera_prompt`, `rewrite_camera_prompt`, `search_camera_movements`, `generate_character_lock_pack`).
 - [Kling AI Camera Prompt Checker & 2D-Zoom Fixer](https://287523023qq-hue.github.io/ai-cinematic-skills/kling-prompt-checker.html): Fix Kling 2D zoom cropping, face drift, and multi-axis collapse.
 - [Runway Gen-4 Camera Control Linter](https://287523023qq-hue.github.io/ai-cinematic-skills/runway-camera-prompts.html): Clean single-axis dolly, lateral parallax truck, and locked tripod rack-focus prompts.
 - [Sora & Veo 3 Camera Motion Guide](https://287523023qq-hue.github.io/ai-cinematic-skills/sora-veo-motion-guide.html): Prevent mid-clip speed spikes, beat cramming, and horizon drift.
-- [即梦 AI / 可灵 AI 防废片运镜体检与改写工具 (中文)](https://287523023qq-hue.github.io/ai-cinematic-skills/jimeng-zh.html): 免费中文在线 10 项防废片检测与一键改写，适配即梦 3.0、可灵 2.0、海螺与 AI 短剧。
+- [Hailuo AI (MiniMax) & Alibaba Wan Video Camera Prompt Checker](https://287523023qq-hue.github.io/ai-cinematic-skills/hailuo-wan-prompt-checker.html): Stabilize Hailuo & Wan camera tracks, eliminate swirl warp, and add I2V identity locks.
+- [即梦 AI / 可灵 AI 防废片运镜体检与改写工具 (中文)](https://287523023qq-hue.github.io/ai-cinematic-skills/jimeng-zh.html): 免费中文在线 10 项防废片检测与一键改写，适配即梦 3.0、可灵 2.0、海螺、通义万相与 AI 短剧。
 - [30+ Verified AI Video Camera Movement Prompts Library](https://287523023qq-hue.github.io/ai-cinematic-skills/camera-movements-library.html): Filterable bilingual copy-paste cinema camera prompt library.
 - [AI Character Turnaround & Consistency Lock Sheet Generator](https://287523023qq-hue.github.io/ai-cinematic-skills/character-consistency-generator.html): Generate neutral studio master portraits, 3-view turnarounds, 3x3 expression grids, and I2V identity lock prefixes.
-- [Install ShotGuard Browser Extension v1.3.0](https://287523023qq-hue.github.io/ai-cinematic-skills/install.html): Free zero-permission MV3 packages for Chrome, Microsoft Edge, Firefox, and Tampermonkey.
+- [Guide: How to Fix Kling AI Flat 2D Zoom & Face Drift](https://287523023qq-hue.github.io/ai-cinematic-skills/guide-fix-kling-zoom-drift.html): 5 real before/after camera prompt repairs + live tester.
+- [指南：即梦 / 可灵 AI 短剧角色不换脸与运镜防废片实操手册](https://287523023qq-hue.github.io/ai-cinematic-skills/guide-ai-short-drama-consistency.html): 四步三视图角色锁脸法 + 6 槽位物理运镜公式。
+- [Install ShotGuard Browser Extension & MCP Bundle v1.4.0](https://287523023qq-hue.github.io/ai-cinematic-skills/install.html): Free zero-permission MV3 packages for Chrome, Edge, Firefox, Tampermonkey, and `.mcpb`.
 
 ## Open Source & Pro Suite
-- [GitHub Open-Source Repository (MIT)](https://github.com/287523023qq-hue/camera-prompt-quickcheck): Python CLI + Shadow-DOM Browser Copilot + unit tests.
+- [GitHub Open-Source Repository (MIT)](https://github.com/287523023qq-hue/camera-prompt-quickcheck): Python CLI + Stdio MCP Server + Shadow-DOM Browser Copilot + unit tests.
 - [Full 4-in-1 Pro Agent Skills Suite ($9.99 Lifetime, Save 33%)](https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&utm_source=llms_txt): Complete Cinematic Shot Prompting, Character Creation Studio, Nano Banana Video Visuals, and Game Universe Studio skills for Claude Code, Cursor & Antigravity.
+
+## MCP Server Configuration (Zero-Dependency Python 3 Stdio)
+- Server ID: `io.github.287523023qq-hue/shotguard-mcp` (v1.4.0)
+- Entry point: `python3 scripts/mcp_server.py` (or `.mcpb` bundle from GitHub Releases)
+- Tools (all `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`):
+  1. `lint_camera_prompt(prompt, i2v=True, lang="auto")`
+  2. `rewrite_camera_prompt(prompt, platform="kling", i2v=True, lang="auto")`
+  3. `search_camera_movements(query="", category="", lang="both", limit=5)`
+  4. `generate_character_lock_pack(role, face, hair, outfit, style="Realistic 35mm cinema texture")`
 
 ## Deterministic Camera Physics Rules (C01–C10)
 - C01 Missing Physical Rig Mechanism (-28): Requires explicit physical rig move (dolly-in, pull-back, lateral truck, pan, tilt, orbit, locked tripod rack focus) instead of vague movement.

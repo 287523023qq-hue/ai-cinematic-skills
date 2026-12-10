@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShotGuard MCP Server — AI Video Camera Prompt Linter for Claude & Cursor</title>
+  <meta name="description" content="Zero-dependency Python stdio MCP server (shotguard-mcp v1.4.0) for Claude Desktop, Cursor, and Claude Code. Lint and rewrite Kling, Runway, Sora, Veo, Hailuo & Jimeng video prompts offline." />
+  <meta name="keywords" content="mcp server ai video, kling mcp server, runway prompt mcp, claude desktop video prompt tool, model context protocol multimedia, shotguard mcp" />
+  <link rel="canonical" href="https://287523023qq-hue.github.io/ai-cinematic-skills/mcp-server.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ShotGuard MCP Server — AI Video Camera Prompt Linter for Claude & Cursor" />
+  <meta property="og:description" content="Zero-dependency Python stdio MCP server (shotguard-mcp v1.4.0) for Claude Desktop, Cursor, and Claude Code. Lint and rewrite Kling, Runway, Sora, Veo, Hailuo & Jimeng video prompts offline." />
+  <meta property="og:url" content="https://287523023qq-hue.github.io/ai-cinematic-skills/mcp-server.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShotGuard MCP Server — AI Video Camera Prompt Linter for Claude & Cursor" />
+  <meta name="twitter:description" content="Zero-dependency Python stdio MCP server (shotguard-mcp v1.4.0) for Claude Desktop, Cursor, and Claude Code. Lint and rewrite Kling, Runway, Sora, Veo, Hailuo & Jimeng video prompts offline." />
+  <link rel="stylesheet" href="assets/studio.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ShotGuard MCP Server — AI Video Camera Prompt Linter for Claude & Cursor", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web, Chrome, Microsoft Edge, Firefox", "url": "https://287523023qq-hue.github.io/ai-cinematic-skills/mcp-server.html", "description": "Zero-dependency Python stdio MCP server (shotguard-mcp v1.4.0) for Claude Desktop, Cursor, and Claude Code. Lint and rewrite Kling, Runway, Sora, Veo, Hailuo & Jimeng video prompts offline.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does ShotGuard MCP Server require any API keys or pip packages?", "acceptedAnswer": {"@type": "Answer", "text": "No. scripts/mcp_server.py uses only the Python 3 standard library and executes 100% locally over stdio with zero external network calls."}}, {"@type": "Question", "name": "Which MCP clients support ShotGuard?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Desktop (via JSON config or .mcpb bundle), Cursor, Claude Code, Windsurf, Cline, and any standard JSON-RPC 2.0 stdio MCP client."}}]}</script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand"><span class="brand-mark">SG</span><span>ShotGuard Studio</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="">Prompt Fixer</a>
+        <a href="kling-prompt-checker.html" class="">Kling</a>
+        <a href="runway-camera-prompts.html" class="">Runway</a>
+        <a href="hailuo-wan-prompt-checker.html" class="">Hailuo & Wan</a>
+        <a href="jimeng-zh.html" class="">即梦/可灵中文版</a>
+        <a href="camera-movements-library.html" class="">Camera Library</a>
+        <a href="character-consistency-generator.html" class="">Character Lock</a>
+        <a href="mcp-server.html" class="active">MCP Server</a>
+        <a href="install.html" class="nav-cta">Install v1.4</a>
+      </div>
+    </div>
+  </nav>
+  <main class="wrap">
+    
+    <header class="hero">
+      <div class="kicker">🔌 Model Context Protocol (MCP) · Zero Dependencies · Python 3 Stdlib · MIT</div>
+      <h1>ShotGuard MCP Server for Claude Desktop, Cursor &amp; Claude Code</h1>
+      <p>Give your AI coding or writing agent 4 local, read-only camera physics tools in 5ms — audit Kling/Runway/Sora/Veo/Hailuo/Jimeng prompts, auto-rewrite drifting camera tracks, search 30+ verified cinema moves, and generate character turnaround sheets without API keys.</p>
+      <div class="hero-actions">
+        <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck/releases/download/v1.4.0/shotguard-mcp-v1.4.0.mcpb" class="btn btn-primary">⬇ Download shotguard-mcp-v1.4.0.mcpb</a>
+        <a href="https://github.com/287523023qq-hue/camera-prompt-quickcheck" target="_blank" rel="noopener" class="btn">⭐ GitHub Repository (MIT)</a>
+        <a href="https://glama.ai/mcp/servers/287523023qq-hue/camera-prompt-quickcheck" target="_blank" rel="noopener" class="btn">🔍 View on Glama MCP</a>
+      </div>
+    </header>
+    <section class="sec">
+      <h2>1-Minute Setup (Claude Desktop / Cursor / Windsurf / Claude Code)</h2>
+      <div class="card">
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">Clone <code>287523023qq-hue/camera-prompt-quickcheck</code> (zero <code>pip install</code> required — uses Python 3 standard library only) and paste this into <code>claude_desktop_config.json</code> or <code>.cursor/mcp.json</code>:</p>
+        <div class="code-snippet" id="mcp-json-cfg">{
+  "mcpServers": {
+    "shotguard": {
+      "command": "python3",
+      "args": ["/path/to/camera-prompt-quickcheck/scripts/mcp_server.py"]
+    }
+  }
+}</div>
+        <button type="button" class="btn btn-primary" style="margin-top:8px;padding:7px 14px;font-size:12.5px;" onclick="ShotGuardWeb.copyText(document.getElementById('mcp-json-cfg').textContent, 'MCP config JSON copied!')">📋 Copy MCP JSON Config</button>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>4 Read-Only Annotated MCP Tools</h2>
+      <div class="cards-2">
+        <div class="item-card">
+          <span class="badge b-PASS">readOnlyHint: true</span>
+          <h3><code>lint_camera_prompt</code></h3>
+          <p>Scores any English or Chinese AI video prompt (0–100) against 10 deterministic physics rules (<code>C01–C10</code>) in 5ms: missing rig mechanism, raw 2D zoom trap, 3+ competing axes, buzzword fluff, missing horizon/subject anchor, missing end-settle, and missing I2V identity lock.</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">readOnlyHint: true</span>
+          <h3><code>rewrite_camera_prompt</code></h3>
+          <p>Deterministically rewrites broken prompts into a clean 100/100 6-slot physical Motion Contract tuned for Kling, Runway Gen-4, Sora, Veo 3, Hailuo, or Jimeng while preserving the user's subject.</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">readOnlyHint: true</span>
+          <h3><code>search_camera_movements</code></h3>
+          <p>Queries verified bilingual (EN/ZH) cinema camera movement templates by keyword or rig category (dolly, truck, orbit, rack focus, crane, tracking, aerial, specialty).</p>
+        </div>
+        <div class="item-card">
+          <span class="badge b-PASS">readOnlyHint: true</span>
+          <h3><code>generate_character_lock_pack</code></h3>
+          <p>Compiles a 4-asset character consistency kit: neutral studio master portrait, 3-view orthographic turnaround sheet, 3×3 expression sheet, and I2V identity lock prefix.</p>
+        </div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>Try the Exact Same Linter Engine Live in Your Browser</h2>
+      <section class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>1. Paste Your AI Video Prompt (5ms Local Linter)</span>
+          <label style="font-size:12px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:6px;">
+            <input type="checkbox" id="sg-i2v" checked /> Image-to-Video Lock
+          </label>
+        </div>
+        <div class="demo-row"><button type="button" class="chip" data-demo="Epic cinematic zoom in and spin 360 around a cyberpunk courier in neon rain, 8k masterpiece.">Test: Kling Dolly+Orbit Clash</button>
+<button type="button" class="chip" data-demo="Tracking shot following a red vintage car through misty mountain hairpin bends.">Test: Veo 3 Missing Settle</button>
+<button type="button" class="chip" data-demo="电影感大片，8K，镜头变焦推进同时环绕古风女侠，炫酷转场。">Test: 中文可灵运镜体检</button></div>
+        <textarea id="sg-input">Epic cinematic zoom in and spin 360 around a cyberpunk courier in neon rain, 8k masterpiece.</textarea>
+        <div class="fix-out">
+          <div class="fix-out-head">
+            <strong style="font-size:13px;color:#6ee7b7;">⚡ 1-Click Safe Camera Rewrite</strong>
+            <span id="sg-delta" class="badge b-PASS">100/100</span>
+            <button type="button" id="sg-copy" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">📋 Copy Safe Prompt</button>
+          </div>
+          <div id="sg-fixed" class="fix-pre"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>2. 10-Point Camera Physics Audit (C01–C10)</span></div>
+        <div class="score-box">
+          <div id="sg-score" class="score-big">--</div>
+          <div>
+            <span id="sg-badge" class="badge b-WARN">CHECKING</span>
+            <p id="sg-desc" style="font-size:13px;color:var(--muted);"></p>
+          </div>
+        </div>
+        <div id="sg-findings" class="findings"></div>
+      </div>
+    </section>
+    </section>
+    
+    <section class="sec">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list"><div class="faq-item"><h3>Does ShotGuard MCP Server require any API keys or pip packages?</h3><p>No. scripts/mcp_server.py uses only the Python 3 standard library and executes 100% locally over stdio with zero external network calls.</p></div>
+<div class="faq-item"><h3>Which MCP clients support ShotGuard?</h3><p>Claude Desktop (via JSON config or .mcpb bundle), Cursor, Claude Code, Windsurf, Cline, and any standard JSON-RPC 2.0 stdio MCP client.</p></div></div>
+    </section>
+    <section class="cta-strip">
+      <div>
+        <h2 style="font-size:20px;margin-bottom:6px;">Want the Complete 4-in-1 AI Filmmaking & Character Consistency Suite?</h2>
+        <p style="font-size:13.5px;color:var(--muted);">This web checker, ShotGuard MCP Server & v1.4 browser extension are 100% free forever. Upgrade once for all 4 production AI Agent Skills (Cinematic Shots + Character Lock + Storyboard Visuals + Game Universe) — $9.99 lifetime (Save 33%).</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://www.agensi.io/r/CREATOR980D20B?to=/bundles/ai-game-visual-asset-studio-suite&amp;utm_source=shotguard_seo_web" target="_blank" rel="noopener" class="btn btn-amber">🔥 Get 4-in-1 Pro Suite · $9.99 (Save 33%)</a>
+        <a href="install.html" class="btn btn-primary">⚡ Install Extension / MCP v1.4</a>
+      </div>
+    </section>
+    <footer class="footer">
+    <div>© 2026 ShotGuard AI Video Prompt Studio · 100% Client-Side &amp; Local MCP, Zero Tracking</div>
+    <div class="footer-links">
+      <a href="index.html">Prompt Fixer</a>
+      <a href="kling-prompt-checker.html">Kling Checker</a>
+      <a href="runway-camera-prompts.html">Runway Gen-4</a>
+      <a href="sora-veo-motion-guide.html">Sora &amp; Veo 3</a>
+      <a href="hailuo-wan-prompt-checker.html">Hailuo &amp; Wan</a>
+      <a href="jimeng-zh.html">即梦/可灵中文工具</a>
+      <a href="camera-movements-library.html">Camera Library</a>
+      <a href="character-consistency-generator.html">Character Lock</a>
+      <a href="mcp-server.html">MCP Server</a>
+      <a href="guide-fix-kling-zoom-drift.html">Fix Kling Zoom Guide</a>
+      <a href="guide-ai-short-drama-consistency.html">AI短剧防换脸指南</a>
+      <a href="install.html">Browser Extension v1.4</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+  </main>
+  <script src="assets/shotguard-web.js"></script>
+  
+</body>
+</html>
